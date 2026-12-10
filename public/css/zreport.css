@@ -1,0 +1,106 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Courier New", "Consolas", monospace;
+    background: #e5e7eb;
+    padding: 20px;
+}
+
+/* ===== Action bar — hidden on print ===== */
+.action-bar {
+    max-width: 320px;
+    margin: 0 auto 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+.btn-back,
+.btn-print {
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    font-family: inherit;
+}
+.btn-back {
+    background: #6b7280;
+    color: #fff;
+}
+.btn-print {
+    background: #f97316;
+    color: #fff;
+}
+.date-form input {
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    font-size: 12px;
+    font-family: inherit;
+}
+
+/* ===== Receipt paper (narrow thermal width) ===== */
+.receipt {
+    background: #fff;
+    width: 58mm;
+    margin: 0 auto;
+    padding: 4mm;
+    box-shadow: 0 2px 16px rgba(0, 0, 0, 0.15);
+    color: #000;
+    font-size: 11px;
+    line-height: 1.5;
+}
+.r-center {
+    text-align: center;
+}
+.r-bold {
+    font-weight: 700;
+}
+.r-lg {
+    font-size: 13px;
+}
+.r-divider {
+    white-space: pre;
+    overflow: hidden;
+    font-size: 10px;
+    letter-spacing: -1px;
+}
+.r-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+}
+.r-row span:first-child {
+    flex: 1;
+    word-break: break-word;
+}
+.r-row span:last-child {
+    white-space: nowrap;
+}
+
+/* ===== Print mode ===== */
+@page {
+    size: 58mm auto;
+    margin: 2mm;
+}
+@media print {
+    body {
+        background: #fff;
+        padding: 0;
+    }
+    .receipt {
+        box-shadow: none;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+    .action-bar {
+        display: none;
+    }
+}

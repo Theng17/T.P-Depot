@@ -1,0 +1,211 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Kantumruy Pro", "Noto Sans Khmer", "Khmer OS", "Times New Roman", serif;
+    background: #e5e7eb;
+    padding: 20px;
+}
+
+/* ===== Action bar (Back + Print) — មិន print ===== */
+.action-bar {
+    max-width: 600px;
+    margin: 0 auto 16px;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+.btn-back,
+.btn-print {
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    font-family: inherit;
+}
+.btn-back {
+    background: #6b7280;
+    color: #fff;
+}
+.btn-back:hover {
+    background: #4b5563;
+}
+.btn-print {
+    background: #f97316;
+    color: #fff;
+}
+.btn-print:hover {
+    background: #ea580c;
+}
+
+/* ===== Invoice paper ===== */
+.invoice {
+    background: #fff;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 30px 40px;
+    box-shadow: 0 2px 16px rgba(0, 0, 0, 0.15);
+    color: #000;
+}
+
+/* Title */
+.inv-title {
+    text-align: center;
+    margin-bottom: 20px;
+}
+.inv-title h1 {
+    font-size: 22px;
+    font-weight: 700;
+}
+.inv-title h2 {
+    font-size: 18px;
+    font-weight: 700;
+    font-family: "Times New Roman", serif;
+}
+
+/* Header */
+.inv-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+.shop-name {
+    font-size: 22px;
+    font-weight: 700;
+}
+.shop-desc {
+    font-size: 12px;
+    margin-top: 4px;
+}
+.inv-meta {
+    font-size: 13px;
+    text-align: left;
+    line-height: 1.8;
+}
+
+/* Info (address + customer) */
+.inv-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    font-size: 13px;
+}
+.addr {
+    line-height: 1.7;
+}
+.info-label {
+    font-weight: 700;
+}
+.tel {
+    font-weight: 700;
+}
+.cust {
+    text-align: left;
+}
+.cust-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+.cust-row .info-label {
+    min-width: 110px;
+}
+
+/* Items table */
+.inv-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 30px;
+}
+.inv-table th,
+.inv-table td {
+    border: 1.5px solid #000;
+    padding: 8px 6px;
+    font-size: 13px;
+}
+.inv-table thead th {
+    background: #f5f582; /* លឿង */
+    text-align: center;
+    font-weight: 700;
+    line-height: 1.4;
+}
+.inv-table .center {
+    text-align: center;
+}
+.col-no {
+    width: 7%;
+}
+.col-code {
+    width: 27%;
+}
+.col-qty {
+    width: 16%;
+}
+.col-price {
+    width: 15%;
+}
+.col-total {
+    width: 17%;
+}
+.col-remark {
+    width: 18%;
+}
+
+/* Highlighted rows (Deposit + Total) */
+.row-highlight td {
+    background: #f5f582;
+    font-weight: 700;
+}
+.label-cell {
+    text-align: center;
+    line-height: 1.4;
+}
+
+/* Signatures */
+.inv-sign {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 50px;
+    font-size: 13px;
+    text-align: center;
+}
+.sign-box {
+    width: 160px;
+}
+.sign-line {
+    border-top: 1px solid #000;
+    margin-bottom: 8px;
+}
+
+/* ===== Print mode ===== */
+@page {
+    size: A4;
+    margin: 15mm;
+}
+@media print {
+    body {
+        background: #fff;
+        padding: 0;
+    }
+    .invoice {
+        box-shadow: none;
+        max-width: 100%;
+        margin: 0;
+        padding: 20px;
+    }
+    .action-bar {
+        display: none;
+    } /* លាក់ប៊ូតុង ពេល print */
+
+    /* ត្រូវប្រាកដពណ៌លឿង print ចេញ */
+    .inv-table thead th,
+    .row-highlight td {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}
