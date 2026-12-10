@@ -281,6 +281,7 @@
     </form>
 
     <script src="{{ asset('js/inventory.js') }}"></script>
+    <script src="{{ asset('js/list-refresh.js') }}"></script>
 </body>
 
 </html>
