@@ -357,3 +357,12 @@ function openNewCustomer() {
 
 // Init
 renderCart();
+
+// Coming back (Back button) from the invoice shows a cached copy of this page
+// with the old stock numbers — reload so the stock reflects the sale just made.
+window.addEventListener("pageshow", (e) => {
+    const nav = performance.getEntriesByType("navigation")[0];
+    if (e.persisted || (nav && nav.type === "back_forward")) {
+        window.location.reload();
+    }
+});
