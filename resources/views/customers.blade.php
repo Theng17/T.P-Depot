@@ -225,6 +225,7 @@
     </script>
     <script src="{{ asset('js/numeric-input.js') }}"></script>
     <script src="{{ asset('js/customers.js') }}"></script>
+    <script src="{{ asset('js/list-refresh.js') }}"></script>
 </body>
 
 </html>

@@ -109,5 +109,6 @@
     </main>
 </div>
 <script src="{{ asset('js/purchases.js') }}"></script>
+    <script src="{{ asset('js/list-refresh.js') }}"></script>
 </body>
 </html>
