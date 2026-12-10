@@ -24,7 +24,7 @@ class PosController extends Controller
             'stock' => $p->stock_qty,
             'alert' => $p->stock_alert,
             'image' => $p->image,
-            'stock_label' => $p->stock_qty > 999 ? '5K+ IN STOCK' : $p->stock_qty . ' IN STOCK',
+            'stock_label' => rtrim(rtrim(number_format($p->stock_qty, 2), '0'), '.') . ' IN STOCK',
         ]);
 
         $categories = Category::orderBy('name')->get(['id', 'name']);
