@@ -14,6 +14,8 @@ return Application::configure(basePath: dirname(__DIR__))
         // Behind Railway's proxy: trust X-Forwarded-* so asset() emits https URLs
         $middleware->trustProxies(at: '*');
 
+        $middleware->web(append: [\App\Http\Middleware\NoCacheResponses::class]);
+
         // ===== បន្ថែមបន្ទាត់នេះ =====
         $middleware->alias([
             'role' => \App\Http\Middleware\RoleMiddleware::class,
