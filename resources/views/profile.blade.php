@@ -10,6 +10,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>My Profile — DEPOT</title>
     <link rel="stylesheet" href="{{ asset('css/profile.css') }}">
+    <script src="{{ asset('js/theme.js') }}"></script>
 </head>
 
 <body>

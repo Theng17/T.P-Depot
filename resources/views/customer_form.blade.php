@@ -9,6 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <title>{{ $customer ? 'Edit' : 'Add' }} Customer — DEPOT</title>
     <link rel="stylesheet" href="{{ asset('css/customers.css') }}">
+    <script src="{{ asset('js/theme.js') }}"></script>
 </head>
 
 <body>

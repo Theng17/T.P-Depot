@@ -10,6 +10,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Sales (POS) — DEPOT</title>
     <link rel="stylesheet" href="{{ asset('css/pos.css') }}">
+    <script src="{{ asset('js/theme.js') }}"></script>
 </head>
 {{-- Payment Modal --}}
 <div class="modal-overlay" id="paymentModal" style="display:none">
