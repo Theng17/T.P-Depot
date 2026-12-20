@@ -3,13 +3,18 @@
     var root = document.documentElement;
     var saved = null;
     try { saved = localStorage.getItem(KEY); } catch (e) {}
-    var theme = saved || (window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+    var theme = saved || 'light';
     root.setAttribute('data-theme', theme);
 
     var link = document.createElement('link');
     link.rel = 'stylesheet';
     link.href = '/css/theme.css';
     document.head.appendChild(link);
+
+    var font = document.createElement('link');
+    font.rel = 'stylesheet';
+    font.href = 'https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@300;400;500;600;700&display=swap';
+    document.head.appendChild(font);
 
     document.addEventListener('DOMContentLoaded', function () {
         var btn = document.createElement('button');

@@ -42,13 +42,13 @@
     border-bottom: 1px solid var(--border);
 }
 .modal-head h3 {
-    font-size: 18px;
+    font-size: 1.125rem;
 }
 .modal-close {
     background: none;
     border: none;
     color: var(--muted);
-    font-size: 18px;
+    font-size: 1.125rem;
     cursor: pointer;
 }
 .modal-body {
@@ -64,11 +64,11 @@
     display: flex;
     justify-content: space-between;
     padding: 6px 0;
-    font-size: 14px;
+    font-size: 0.875rem;
     color: var(--muted);
 }
 .pay-total {
-    font-size: 22px;
+    font-size: 1.375rem;
     font-weight: 700;
     color: var(--orange);
 }
@@ -77,7 +77,7 @@
 }
 .pay-field label {
     display: block;
-    font-size: 12px;
+    font-size: 0.75rem;
     color: var(--muted);
     margin-bottom: 6px;
 }
@@ -89,7 +89,7 @@
     border-radius: 8px;
     padding: 12px;
     color: var(--text);
-    font-size: 18px;
+    font-size: 1.125rem;
     outline: none;
     font-family: inherit;
 }
@@ -114,7 +114,7 @@
     padding: 10px;
     border-radius: 8px;
     cursor: pointer;
-    font-size: 12px;
+    font-size: 0.75rem;
 }
 .quick-pay button:hover {
     border-color: var(--orange);
@@ -161,7 +161,7 @@ body {
     font-family: "Kantumruy Pro", "Noto Sans Khmer", system-ui, "Segoe UI", sans-serif;
     background: var(--bg);
     color: var(--text);
-    font-size: 14px;
+    font-size: 0.875rem;
 }
 .layout {
     display: flex;
@@ -175,7 +175,7 @@ body {
     text-align: left;
     padding: 11px 14px;
     cursor: pointer;
-    font-size: 14px;
+    font-size: 0.875rem;
     font-family: inherit;
     display: flex;
     gap: 10px;
@@ -188,7 +188,7 @@ body {
 
 /* Sidebar */
 .sidebar {
-    width: 220px;
+    width: 15rem;
     background: var(--panel-2);
     border-right: 1px solid var(--border);
     display: flex;
@@ -211,7 +211,7 @@ body {
     border-radius: 8px;
 }
 .logo-text {
-    font-size: 18px;
+    font-size: 1.125rem;
     font-weight: 700;
     letter-spacing: 1px;
 }
@@ -227,7 +227,7 @@ body {
     border-radius: 8px;
     color: var(--muted);
     text-decoration: none;
-    font-size: 14px;
+    font-size: 0.875rem;
     margin-bottom: 4px;
 }
 .nav-item:hover {
@@ -244,7 +244,7 @@ body {
     text-align: center;
 }
 .nav-section {
-    font-size: 10px;
+    font-size: 0.625rem;
     color: var(--muted);
     letter-spacing: 1.5px;
     padding: 18px 14px 8px;
@@ -271,7 +271,7 @@ body {
     border-radius: 8px;
     padding: 12px 14px;
     color: var(--text);
-    font-size: 14px;
+    font-size: 0.875rem;
     outline: none;
 }
 .pos-search {
@@ -308,7 +308,7 @@ body {
     border-radius: 20px;
     padding: 8px 16px;
     color: var(--muted);
-    font-size: 13px;
+    font-size: 0.8125rem;
     cursor: pointer;
     font-family: inherit;
 }
@@ -378,7 +378,7 @@ body {
     padding: 10px;
 }
 .img-placeholder {
-    font-size: 48px;
+    font-size: 3rem;
     opacity: 0.3;
 }
 .stock-badge {
@@ -387,7 +387,7 @@ body {
     right: 8px;
     background: var(--green);
     color: #fff;
-    font-size: 10px;
+    font-size: 0.625rem;
     font-weight: 700;
     padding: 3px 8px;
     border-radius: 6px;
@@ -402,12 +402,12 @@ body {
     gap: 4px;
 }
 .product-name {
-    font-size: 14px;
+    font-size: 0.875rem;
     font-weight: 600;
     line-height: 1.3;
 }
 .product-desc {
-    font-size: 11px;
+    font-size: 0.6875rem;
     color: var(--muted);
     /* margin: 2px 0 10px; */
 }
@@ -418,7 +418,7 @@ body {
     margin-top: 6px;
 }
 .product-price {
-    font-size: 16px;
+    font-size: 1rem;
     font-weight: 700;
 }
 .add-btn {
@@ -428,7 +428,7 @@ body {
     border: none;
     border-radius: 7px;
     color: #fff;
-    font-size: 18px;
+    font-size: 1.125rem;
     cursor: pointer;
     display: flex;
     align-items: center;
@@ -457,14 +457,14 @@ body {
     margin-bottom: 20px;
 }
 .order-head h2 {
-    font-size: 18px;
+    font-size: 1.125rem;
 }
 .invoice-no {
     background: var(--panel);
     border: 1px solid var(--border);
     padding: 4px 10px;
     border-radius: 6px;
-    font-size: 12px;
+    font-size: 0.75rem;
     color: var(--muted);
 }
 .section-row {
@@ -474,13 +474,13 @@ body {
     margin-bottom: 8px;
 }
 .section-label {
-    font-size: 11px;
+    font-size: 0.6875rem;
     color: var(--muted);
     letter-spacing: 1px;
 }
 .add-link {
     color: var(--orange);
-    font-size: 11px;
+    font-size: 0.6875rem;
     text-decoration: none;
 }
 .customer-select {
@@ -490,7 +490,7 @@ body {
     border-radius: 8px;
     padding: 12px;
     color: var(--text);
-    font-size: 14px;
+    font-size: 0.875rem;
     margin-bottom: 16px;
     outline: none;
 }
@@ -505,7 +505,7 @@ body {
     text-align: center;
     color: var(--muted);
     padding: 40px 0;
-    font-size: 13px;
+    font-size: 0.8125rem;
 }
 .cart-item {
     display: flex;
@@ -530,11 +530,11 @@ body {
     flex: 1;
 }
 .cart-item-name {
-    font-size: 13px;
+    font-size: 0.8125rem;
     font-weight: 600;
 }
 .cart-item-unit {
-    font-size: 11px;
+    font-size: 0.6875rem;
     color: var(--muted);
 }
 .qty-control {
@@ -552,18 +552,18 @@ body {
     border: none;
     color: var(--text);
     cursor: pointer;
-    font-size: 14px;
+    font-size: 0.875rem;
 }
 .qty-num {
     min-width: 24px;
     text-align: center;
-    font-size: 13px;
+    font-size: 0.8125rem;
 }
 .qty-num-input {
     width: 40px;
     min-width: 40px;
     text-align: center;
-    font-size: 13px;
+    font-size: 0.8125rem;
     background: none;
     border: none;
     color: var(--text);
@@ -574,7 +574,7 @@ body {
     border-radius: 4px;
 }
 .cart-item-price {
-    font-size: 14px;
+    font-size: 0.875rem;
     font-weight: 700;
     min-width: 64px;
     text-align: right;
@@ -595,7 +595,7 @@ body {
 .total-row {
     display: flex;
     justify-content: space-between;
-    font-size: 14px;
+    font-size: 0.875rem;
     padding: 6px 0;
     color: var(--muted);
 }
@@ -603,7 +603,7 @@ body {
     color: var(--orange);
 }
 .total-row.grand {
-    font-size: 20px;
+    font-size: 1.25rem;
     font-weight: 700;
     color: var(--text);
     padding-top: 12px;
@@ -624,7 +624,7 @@ body {
     padding: 14px;
     border-radius: 8px;
     cursor: pointer;
-    font-size: 13px;
+    font-size: 0.8125rem;
     font-weight: 700;
 }
 .btn-pay:hover {

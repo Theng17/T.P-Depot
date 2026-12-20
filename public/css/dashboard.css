@@ -17,7 +17,7 @@ body {
     font-family: "Kantumruy Pro", "Noto Sans Khmer", system-ui, "Segoe UI", sans-serif;
     background: var(--bg);
     color: var(--text);
-    font-size: 14px;
+    font-size: 0.875rem;
 }
 .layout {
     display: flex;
@@ -25,7 +25,7 @@ body {
 }
 
 .sidebar {
-    width: 220px;
+    width: 15rem;
     background: var(--panel-2);
     border-right: 1px solid var(--border);
     display: flex;
@@ -48,7 +48,7 @@ body {
     border-radius: 8px;
 }
 .logo-text {
-    font-size: 18px;
+    font-size: 1.125rem;
     font-weight: 700;
     letter-spacing: 1px;
 }
@@ -64,7 +64,7 @@ body {
     border-radius: 8px;
     color: var(--muted);
     text-decoration: none;
-    font-size: 14px;
+    font-size: 0.875rem;
     margin-bottom: 4px;
     transition: all 0.15s;
 }
@@ -82,7 +82,7 @@ body {
     text-align: center;
 }
 .nav-section {
-    font-size: 10px;
+    font-size: 0.625rem;
     color: var(--muted);
     letter-spacing: 1.5px;
     padding: 18px 14px 8px;
@@ -98,7 +98,7 @@ body {
     text-align: left;
     padding: 11px 14px;
     cursor: pointer;
-    font-size: 14px;
+    font-size: 0.875rem;
     font-family: inherit;
     display: flex;
     gap: 10px;
@@ -117,11 +117,11 @@ body {
     margin-bottom: 24px;
 }
 .page-title {
-    font-size: 22px;
+    font-size: 1.375rem;
     font-weight: 700;
 }
 .page-sub {
-    font-size: 13px;
+    font-size: 0.8125rem;
     color: var(--muted);
     margin-top: 4px;
 }
@@ -148,7 +148,7 @@ body {
     right: -6px;
     background: #ef4444;
     color: #fff;
-    font-size: 10px;
+    font-size: 0.625rem;
     font-weight: 700;
     min-width: 16px;
     height: 16px;
@@ -178,7 +178,7 @@ body {
 .notif-head {
     padding: 14px 16px;
     font-weight: 700;
-    font-size: 14px;
+    font-size: 0.875rem;
     border-bottom: 1px solid var(--border);
 }
 .notif-section {
@@ -189,7 +189,7 @@ body {
     border-bottom: none;
 }
 .notif-section-title {
-    font-size: 11px;
+    font-size: 0.6875rem;
     font-weight: 700;
     color: var(--orange);
     letter-spacing: 0.3px;
@@ -203,18 +203,18 @@ body {
     border-bottom: none;
 }
 .notif-item-title {
-    font-size: 13px;
+    font-size: 0.8125rem;
     font-weight: 600;
 }
 .notif-item-sub {
-    font-size: 11px;
+    font-size: 0.6875rem;
     color: var(--muted);
     margin-top: 2px;
 }
 .notif-link {
     display: inline-block;
     margin-top: 8px;
-    font-size: 12px;
+    font-size: 0.75rem;
     color: var(--orange);
     text-decoration: none;
     font-weight: 600;
@@ -223,7 +223,7 @@ body {
     padding: 20px 16px;
     text-align: center;
     color: var(--muted);
-    font-size: 13px;
+    font-size: 0.8125rem;
 }
 .profile {
     display: flex;
@@ -236,11 +236,11 @@ body {
     text-align: right;
 }
 .profile-name {
-    font-size: 13px;
+    font-size: 0.8125rem;
     font-weight: 600;
 }
 .profile-role {
-    font-size: 10px;
+    font-size: 0.625rem;
     color: var(--muted);
     letter-spacing: 1px;
 }
@@ -278,7 +278,7 @@ body {
     border-color: rgba(var(--orange-rgb), 0.4);
 }
 .stat-label {
-    font-size: 11px;
+    font-size: 0.6875rem;
     color: var(--muted);
     letter-spacing: 1px;
     margin-bottom: 10px;
@@ -289,14 +289,14 @@ body {
     justify-content: space-between;
 }
 .stat-value {
-    font-size: 26px;
+    font-size: 1.625rem;
     font-weight: 700;
 }
 .stat-unit {
-    font-size: 16px;
+    font-size: 1rem;
 }
 .badge {
-    font-size: 11px;
+    font-size: 0.6875rem;
     padding: 3px 8px;
     border-radius: 6px;
     font-weight: 600;
@@ -323,17 +323,17 @@ body {
     margin-bottom: 16px;
 }
 .panel-title {
-    font-size: 16px;
+    font-size: 1rem;
     font-weight: 700;
 }
 .panel-sub {
-    font-size: 12px;
+    font-size: 0.75rem;
     color: var(--muted);
     margin-top: 2px;
 }
 .link {
     color: var(--orange);
-    font-size: 11px;
+    font-size: 0.6875rem;
     text-decoration: none;
     letter-spacing: 0.5px;
 }
@@ -356,7 +356,7 @@ body {
     color: var(--muted);
     padding: 6px 12px;
     border-radius: 6px;
-    font-size: 11px;
+    font-size: 0.6875rem;
     cursor: pointer;
     font-family: inherit;
 }
@@ -391,7 +391,7 @@ body {
 .legend li {
     display: flex;
     align-items: center;
-    font-size: 13px;
+    font-size: 0.8125rem;
     padding: 6px 0;
     color: var(--muted);
 }
@@ -417,7 +417,7 @@ body {
 }
 .data-table th {
     text-align: left;
-    font-size: 10px;
+    font-size: 0.625rem;
     color: var(--muted);
     letter-spacing: 1px;
     padding: 10px 8px;
@@ -426,7 +426,7 @@ body {
 .data-table td {
     padding: 14px 8px;
     border-bottom: 1px solid var(--border);
-    font-size: 13px;
+    font-size: 0.8125rem;
     color: var(--muted);
 }
 .td-name {
@@ -437,7 +437,7 @@ body {
     color: var(--muted);
 }
 .tag {
-    font-size: 10px;
+    font-size: 0.625rem;
     padding: 4px 10px;
     border-radius: 6px;
     font-weight: 700;
@@ -474,16 +474,16 @@ body {
     flex: 1;
 }
 .delivery-name {
-    font-size: 13px;
+    font-size: 0.8125rem;
     font-weight: 600;
 }
 .delivery-desc {
-    font-size: 11px;
+    font-size: 0.6875rem;
     color: var(--muted);
     margin-top: 2px;
 }
 .delivery-time {
-    font-size: 11px;
+    font-size: 0.6875rem;
     color: var(--muted);
 }
 .track-btn {
@@ -495,7 +495,7 @@ body {
     padding: 12px;
     border-radius: 8px;
     cursor: pointer;
-    font-size: 12px;
+    font-size: 0.75rem;
     letter-spacing: 1px;
     font-family: inherit;
 }
@@ -514,13 +514,13 @@ body {
     margin-bottom: 20px;
 }
 .alert-icon {
-    font-size: 24px;
+    font-size: 1.5rem;
 }
 .alert-content {
     flex: 1;
 }
 .alert-title {
-    font-size: 14px;
+    font-size: 0.875rem;
     font-weight: 600;
     color: var(--orange);
 }
@@ -531,13 +531,13 @@ body {
     flex-wrap: wrap;
 }
 .alert-item {
-    font-size: 12px;
+    font-size: 0.75rem;
     color: #94a3b8;
 }
 .alert-action {
     color: var(--orange);
     text-decoration: none;
-    font-size: 13px;
+    font-size: 0.8125rem;
     font-weight: 600;
     white-space: nowrap;
 }

@@ -23,7 +23,7 @@ body {
 .btn-print {
     padding: 10px 14px;
     border-radius: 8px;
-    font-size: 12px;
+    font-size: 0.75rem;
     font-weight: 700;
     cursor: pointer;
     border: none;
@@ -41,7 +41,7 @@ body {
     padding: 8px;
     border-radius: 6px;
     border: 1px solid #cbd5e1;
-    font-size: 12px;
+    font-size: 0.75rem;
     font-family: inherit;
 }
 
@@ -53,7 +53,7 @@ body {
     padding: 4mm;
     box-shadow: 0 2px 16px rgba(0, 0, 0, 0.15);
     color: #000;
-    font-size: 11px;
+    font-size: 0.6875rem;
     line-height: 1.5;
 }
 .r-center {
@@ -63,12 +63,12 @@ body {
     font-weight: 700;
 }
 .r-lg {
-    font-size: 13px;
+    font-size: 0.8125rem;
 }
 .r-divider {
     white-space: pre;
     overflow: hidden;
-    font-size: 10px;
+    font-size: 0.625rem;
     letter-spacing: -1px;
 }
 .r-row {
