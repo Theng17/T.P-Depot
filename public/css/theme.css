@@ -42,3 +42,21 @@ html[data-theme="light"] {
     --green: #35a384;
     --blue: #4a8ccc;
 }
+
+/* Layout fixes: fixed sidebar, no overflow of charts */
+.layout > .sidebar, body > .sidebar, .sidebar {
+    position: sticky;
+    top: 0;
+    align-self: flex-start;
+    flex-shrink: 0;
+    height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+.sidebar::-webkit-scrollbar { width: 6px; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+.main { min-width: 0; }
+.charts { grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); }
+.charts > *, .panel { min-width: 0; }
+.donut-wrap { max-width: min(240px, 100%); }
+@media (max-width: 900px) { .charts { grid-template-columns: minmax(0, 1fr); } }
