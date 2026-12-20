@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>Settings — DEPOT</title>
+    <title>ការកំណត់ — DEPOT</title>
     <link rel="stylesheet" href="{{ asset('css/settings.css') }}">
     <script src="{{ asset('js/theme.js') }}"></script>
 </head>
@@ -23,26 +23,26 @@
                 <span class="logo-text">T.P Depot</span>
             </div>
             <nav class="nav">
-                <a href="{{ route('dashboard') }}" class="nav-item"><span class="nav-ic">▦</span> Dashboard</a>
+                <a href="{{ route('dashboard') }}" class="nav-item"><span class="nav-ic">▦</span> ផ្ទាំងគ្រប់គ្រង</a>
                 @if (auth()->user()->isAdmin() || auth()->user()->isStockKeeper())
-                <a href="{{ route('inventory.index') }}" class="nav-item"><span class="nav-ic">▤</span> Inventory</a>
-                <a href="{{ route('purchases.index') }}" class="nav-item"><span class="nav-ic">📥</span> Purchases</a>
-                <a href="{{ route('suppliers.index') }}" class="nav-item"><span class="nav-ic">🚚</span> Suppliers</a>
+                <a href="{{ route('inventory.index') }}" class="nav-item"><span class="nav-ic">▤</span> ស្តុកទំនិញ</a>
+                <a href="{{ route('purchases.index') }}" class="nav-item"><span class="nav-ic">📥</span> ការទិញចូល</a>
+                <a href="{{ route('suppliers.index') }}" class="nav-item"><span class="nav-ic">🚚</span> អ្នកផ្គត់ផ្គង់</a>
                 @endif
                 @if (auth()->user()->isAdmin() || auth()->user()->isCashier())
-                <a href="{{ route('sales.index') }}" class="nav-item"><span class="nav-ic">🛒</span> Sales</a>
-                <a href="{{ route('customers.index') }}" class="nav-item"><span class="nav-ic">👥</span> Customers</a>
+                <a href="{{ route('sales.index') }}" class="nav-item"><span class="nav-ic">🛒</span> ការលក់</a>
+                <a href="{{ route('customers.index') }}" class="nav-item"><span class="nav-ic">👥</span> អតិថិជន</a>
                 @endif
                 @if (auth()->user()->isAdmin())
-                <a href="{{ route('reports.index') }}" class="nav-item"><span class="nav-ic">📄</span> Reports</a>
-                <div class="nav-section">ADMIN CONTROL</div>
+                <a href="{{ route('reports.index') }}" class="nav-item"><span class="nav-ic">📄</span> របាយការណ៍</a>
+                <div class="nav-section">ការគ្រប់គ្រងអ្នកគ្រប់គ្រង</div>
                 <a href="{{ route('settings.index') }}" class="nav-item active"><span class="nav-ic">⚙</span>
-                    Settings</a>
+                    ការកំណត់</a>
                 @endif
             </nav>
             <form method="POST" action="{{ route('logout') }}" class="logout">
                 @csrf
-                <button type="submit" class="logout-btn">⏻ Logout</button>
+                <button type="submit" class="logout-btn">⏻ ចាកចេញ</button>
             </form>
         </aside>
 
@@ -53,14 +53,14 @@
             @endif
 
             <header class="page-head">
-                <h1 class="page-title">Settings</h1>
+                <h1 class="page-title">ការកំណត់</h1>
                 <p class="page-sub">គ្រប់គ្រងអ្នកប្រើប្រាស់ និងការកំណត់ហាង</p>
             </header>
 
             {{-- Tabs --}}
             <div class="tabs">
-                <button class="tab-btn active" data-tab="users">👥 User Management</button>
-                <button class="tab-btn" data-tab="shop">🏪 Shop & Tax</button>
+                <button class="tab-btn active" data-tab="users">👥 គ្រប់គ្រងអ្នកប្រើប្រាស់</button>
+                <button class="tab-btn" data-tab="shop">🏪 ហាង និងពន្ធ</button>
             </div>
 
             {{-- ===== TAB 1: Users ===== --}}
@@ -69,46 +69,46 @@
                     {{-- Add user form --}}
                     <div class="panel">
                         <h2 class="panel-title">បង្កើតអ្នកប្រើថ្មី</h2>
-                        <p class="panel-sub">Cashier ឬ Stock Keeper</p>
+                        <p class="panel-sub">អ្នកគិតលុយ ឬអ្នកគ្រប់គ្រងស្តុក</p>
 
                         <div id="createUserAlert"></div>
 
                         <form id="createUserForm" class="user-form" autocomplete="off">
                             <div class="form-group">
-                                <label>Full Name *</label>
+                                <label>ឈ្មោះពេញ *</label>
                                 <input type="text" name="name" autocomplete="off" required>
                             </div>
                             <div class="form-group">
-                                <label>Email *</label>
+                                <label>អ៊ីមែល *</label>
                                 <input type="email" name="email" autocomplete="off" required>
                             </div>
                             <div class="form-group">
-                                <label>Phone</label>
+                                <label>ទូរស័ព្ទ</label>
                                 <input type="text" name="phone" autocomplete="off">
                             </div>
                             <div class="form-group">
-                                <label>Role *</label>
+                                <label>តួនាទី *</label>
                                 <select name="role" required>
-                                    <option value="">-- Select Role --</option>
-                                    <option value="cashier">Cashier</option>
-                                    <option value="stock_keeper">Stock Keeper</option>
+                                    <option value="">-- ជ្រើសរើសតួនាទី --</option>
+                                    <option value="cashier">អ្នកគិតលុយ</option>
+                                    <option value="stock_keeper">អ្នកគ្រប់គ្រងស្តុក</option>
                                 </select>
                             </div>
                             <div class="form-group">
-                                <label>Password *</label>
+                                <label>លេខសម្ងាត់ *</label>
                                 <div class="password-field">
                                     <input type="password" name="password" id="newUserPassword" autocomplete="new-password" required>
                                     <span class="ic eye" data-toggle-for="newUserPassword" role="button" tabindex="0">&#128065;</span>
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label>Confirm Password *</label>
+                                <label>បញ្ជាក់លេខសម្ងាត់ *</label>
                                 <div class="password-field">
                                     <input type="password" name="password_confirmation" id="newUserPasswordConfirm" autocomplete="new-password" required>
                                     <span class="ic eye" data-toggle-for="newUserPasswordConfirm" role="button" tabindex="0">&#128065;</span>
                                 </div>
                             </div>
-                            <button type="submit" class="btn-save">+ Create User</button>
+                            <button type="submit" class="btn-save">+ បង្កើតអ្នកប្រើប្រាស់</button>
                         </form>
                     </div>
 
@@ -133,21 +133,21 @@
                                     <div class="user-actions">
                                         @if ($u['is_locked'])
                                             <button type="button" class="status-badge locked js-unlock-user" data-id="{{ $u['id'] }}">
-                                                🔒 Locked — Unlock
+                                                🔒 ចាក់សោ — ដោះសោ
                                             </button>
                                         @else
-                                            <button type="button" class="btn-lock js-lock-user" data-id="{{ $u['id'] }}" title="Lock account">🔒</button>
+                                            <button type="button" class="btn-lock js-lock-user" data-id="{{ $u['id'] }}" title="ចាក់សោគណនី">🔒</button>
                                         @endif
                                         <button type="button" class="status-badge js-toggle-user {{ $u['is_active'] ? 'active' : 'inactive' }}"
                                             data-id="{{ $u['id'] }}">
                                             {{ $u['is_active'] ? '● Active' : '○ Off' }}
                                         </button>
-                                        <button type="button" class="btn-edit js-edit-user" data-id="{{ $u['id'] }}" data-name="{{ $u['name'] }}" title="Edit">✏</button>
+                                        <button type="button" class="btn-edit js-edit-user" data-id="{{ $u['id'] }}" data-name="{{ $u['name'] }}" title="កែប្រែ">✏</button>
                                         <button type="button" class="btn-delete js-delete-user" data-id="{{ $u['id'] }}">🗑</button>
                                     </div>
                                 </div>
                             @empty
-                                <div class="empty" id="emptyUserMsg">មិនទាន់មាន user</div>
+                                <div class="empty" id="emptyUserMsg">មិនទាន់មានអ្នកប្រើប្រាស់</div>
                             @endforelse
                         </div>
                     </div>
@@ -157,22 +157,22 @@
             {{-- ===== TAB 2: Shop & Tax ===== --}}
             <div class="tab-content" id="tab-shop">
                 <div class="panel" style="max-width:520px">
-                    <h2 class="panel-title">ការកំណត់ពន្ធ (Tax/VAT)</h2>
+                    <h2 class="panel-title">ការកំណត់ពន្ធ (TVA)</h2>
                     <p class="panel-sub">ពន្ធសម្រាប់គណនាការលក់</p>
 
                     <form method="POST" action="{{ route('settings.tax.update') }}" class="user-form">
                         @csrf
                         <div class="form-group">
-                            <label>Tax Name *</label>
+                            <label>ឈ្មោះពន្ធ *</label>
                             <input type="text" name="tax_name" value="{{ old('tax_name', $tax->name ?? 'VAT') }}"
                                 required>
                         </div>
                         <div class="form-group">
-                            <label>Tax Rate (%) *</label>
+                            <label>អត្រាពន្ធ (%) *</label>
                             <input type="text" inputmode="decimal" data-numeric name="tax_rate"
                                 value="{{ old('tax_rate', $tax->rate ?? 10) }}" required>
                         </div>
-                        <button type="submit" class="btn-save">Save Tax Settings</button>
+                        <button type="submit" class="btn-save">រក្សាទុកការកំណត់ពន្ធ</button>
                     </form>
                 </div>
             </div>
@@ -183,29 +183,29 @@
     <div class="modal-overlay" id="editUserModal" style="display:none">
         <div class="modal">
             <div class="modal-head">
-                <h3>✏ កែប្រែ User</h3>
+                <h3>✏ កែប្រែអ្នកប្រើប្រាស់</h3>
                 <button class="modal-close" id="closeEditUser">✕</button>
             </div>
             <div class="modal-body">
                 <div id="editUserAlert"></div>
                 <form id="editUserForm">
                     <div class="form-group">
-                        <label>Full Name *</label>
+                        <label>ឈ្មោះពេញ *</label>
                         <input type="text" name="name" id="editUserName" required>
                     </div>
                     <div class="form-group">
-                        <label>New Password (ទុកទទេ បើមិនប្ដូរ)</label>
+                        <label>លេខសម្ងាត់ថ្មី (ទុកទទេ បើមិនប្ដូរ)</label>
                         <input type="password" name="password" autocomplete="new-password">
                     </div>
                     <div class="form-group">
-                        <label>Confirm New Password</label>
+                        <label>បញ្ជាក់លេខសម្ងាត់ថ្មី</label>
                         <input type="password" name="password_confirmation" autocomplete="new-password">
                     </div>
                 </form>
             </div>
             <div class="modal-actions">
-                <button type="button" class="btn-cancel" id="cancelEditUser">Cancel</button>
-                <button type="submit" form="editUserForm" class="btn-save">Save Changes</button>
+                <button type="button" class="btn-cancel" id="cancelEditUser">បោះបង់</button>
+                <button type="submit" form="editUserForm" class="btn-save">រក្សាទុកការកែប្រែ</button>
             </div>
         </div>
     </div>

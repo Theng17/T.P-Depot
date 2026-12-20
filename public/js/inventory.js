@@ -52,8 +52,8 @@ document.addEventListener('DOMContentLoaded', function () {
     function resetFormToCreateMode() {
         form.reset();
         idField.value = '';
-        formLabel.textContent = 'Category Name *';
-        saveBtn.textContent = 'Save Category';
+        formLabel.textContent = 'ឈ្មោះប្រភេទ *';
+        saveBtn.textContent = 'រក្សាទុកប្រភេទ';
         cancelEditBtn.style.display = 'none';
         alertBox.innerHTML = '';
     }
@@ -74,8 +74,8 @@ document.addEventListener('DOMContentLoaded', function () {
             idField.value = row.dataset.id;
             nameField.value = row.dataset.name;
             descField.value = row.dataset.description === 'null' ? '' : row.dataset.description;
-            formLabel.textContent = 'Edit Category Name *';
-            saveBtn.textContent = 'Update Category';
+            formLabel.textContent = 'កែឈ្មោះប្រភេទ *';
+            saveBtn.textContent = 'ធ្វើបច្ចុប្បន្នភាពប្រភេទ';
             cancelEditBtn.style.display = 'inline-block';
             alertBox.innerHTML = '';
             nameField.focus();

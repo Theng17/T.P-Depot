@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>Customers — DEPOT</title>
+    <title>អតិថិជន — DEPOT</title>
     <link rel="stylesheet" href="{{ asset('css/customers.css') }}">
     <script src="{{ asset('js/theme.js') }}"></script>
 </head>
@@ -22,14 +22,14 @@
         </div>
         <div class="modal-body">
             <div class="repay-info">
-                <div class="repay-row"><span>Invoice</span><b id="repayInvoice"></b></div>
+                <div class="repay-row"><span>វិក្កយបត្រ</span><b id="repayInvoice"></b></div>
                 <div class="repay-row"><span>នៅជំពាក់</span><b id="repayCredit" class="credit-amt"></b></div>
             </div>
             <div class="form-group">
                 <label>ចំនួនសង ($)</label>
                 <input type="text" inputmode="decimal" data-numeric id="repayInput" placeholder="0.00">
             </div>
-            <button class="btn-full" onclick="setRepayFull()">សងពេញ (Full)</button>
+            <button class="btn-full" onclick="setRepayFull()">សងពេញ</button>
         </div>
         <div class="modal-actions">
             <button class="btn-cancel" onclick="closeRepay()">បោះបង់</button>
@@ -48,31 +48,31 @@
                 <span class="logo-text">T.P Depot</span>
             </div>
             <nav class="nav">
-                <a href="{{ route('dashboard') }}" class="nav-item"><span class="nav-ic">▦</span> Dashboard</a>
+                <a href="{{ route('dashboard') }}" class="nav-item"><span class="nav-ic">▦</span> ផ្ទាំងគ្រប់គ្រង</a>
                 @if (auth()->user()->isAdmin() || auth()->user()->isStockKeeper() || auth()->user()->isCashier())
-                <a href="{{ route('inventory.index') }}" class="nav-item"><span class="nav-ic">▤</span> Inventory</a>
+                <a href="{{ route('inventory.index') }}" class="nav-item"><span class="nav-ic">▤</span> ស្តុកទំនិញ</a>
                 @endif
                 @if (auth()->user()->isAdmin() || auth()->user()->isStockKeeper())
-                <a href="{{ route('purchases.index') }}" class="nav-item"><span class="nav-ic">📥</span> Purchases</a>
-                <a href="{{ route('suppliers.index') }}" class="nav-item"><span class="nav-ic">🚚</span> Suppliers</a>
+                <a href="{{ route('purchases.index') }}" class="nav-item"><span class="nav-ic">📥</span> ការទិញចូល</a>
+                <a href="{{ route('suppliers.index') }}" class="nav-item"><span class="nav-ic">🚚</span> អ្នកផ្គត់ផ្គង់</a>
                 @endif
                 @if (auth()->user()->isAdmin() || auth()->user()->isCashier())
-                <a href="{{ route('sales.index') }}" class="nav-item"><span class="nav-ic">🛒</span> Sales</a>
+                <a href="{{ route('sales.index') }}" class="nav-item"><span class="nav-ic">🛒</span> ការលក់</a>
                 <a href="{{ route('customers.index') }}" class="nav-item active"><span class="nav-ic">👥</span>
-                    Customers</a>
+                    អតិថិជន</a>
                 @endif
                 @if (auth()->user()->isAdmin() || auth()->user()->isCashier())
-                <a href="{{ route('reports.index') }}" class="nav-item"><span class="nav-ic">📄</span> Reports</a>
+                <a href="{{ route('reports.index') }}" class="nav-item"><span class="nav-ic">📄</span> របាយការណ៍</a>
                 @endif
                 @if (auth()->user()->isAdmin())
-                <div class="nav-section">ADMIN CONTROL</div>
-                <a href="{{ route('settings.index') }}" class="nav-item"><span class="nav-ic">⚙</span> Settings</a>
+                <div class="nav-section">ការគ្រប់គ្រងអ្នកគ្រប់គ្រង</div>
+                <a href="{{ route('settings.index') }}" class="nav-item"><span class="nav-ic">⚙</span> ការកំណត់</a>
                 @endif
             </nav>
 
             <form method="POST" action="{{ route('logout') }}" class="logout">
                 @csrf
-                <button type="submit" class="logout-btn">⏻ Logout</button>
+                <button type="submit" class="logout-btn">⏻ ចាកចេញ</button>
             </form>
         </aside>
 
@@ -88,7 +88,7 @@
                 <form method="GET" action="{{ route('customers.index') }}" class="search">
                     <span class="search-ic">🔍</span>
                     <input type="text" name="search" value="{{ $searchTerm }}"
-                        placeholder="Search customers, projects...">
+                        placeholder="ស្វែងរកអតិថិជន គម្រោង...">
                 </form>
                 <a href="{{ route('profile.edit') }}" class="user-box">
                     <div class="user-info">
@@ -108,28 +108,28 @@
                 <div class="customers-col">
                     <div class="page-head">
                         <div>
-                            <h1 class="page-title">Customers</h1>
-                            <p class="page-sub">Manage construction client database and orders</p>
+                            <h1 class="page-title">អតិថិជន</h1>
+                            <p class="page-sub">គ្រប់គ្រងទិន្នន័យអតិថិជន និងការបញ្ជាទិញ</p>
                         </div>
-                        <a href="{{ route('customers.create') }}" class="add-btn">+ ADD CUSTOMER</a>
+                        <a href="{{ route('customers.create') }}" class="add-btn">+ បន្ថែមអតិថិជន</a>
                     </div>
 
                     {{-- Stat cards --}}
                     <div class="stats">
                         <div class="stat-card">
-                            <div class="stat-label">TOTAL CLIENTS</div>
+                            <div class="stat-label">អតិថិជនសរុប</div>
                             <div class="stat-value">{{ number_format($stats['total']) }}</div>
                         </div>
                         <div class="stat-card">
-                            <div class="stat-label">ACTIVE PROJECTS</div>
+                            <div class="stat-label">គម្រោងសកម្ម</div>
                             <div class="stat-value orange">{{ $stats['active'] }}</div>
                         </div>
                         <div class="stat-card">
-                            <div class="stat-label">OUTSTANDING</div>
+                            <div class="stat-label">នៅសល់</div>
                             <div class="stat-value">${{ number_format($stats['outstanding'], 2) }}</div>
                         </div>
                         <div class="stat-card">
-                            <div class="stat-label">NEW THIS MONTH</div>
+                            <div class="stat-label">ថ្មីក្នុងខែនេះ</div>
                             <div class="stat-value">{{ $stats['newThisMonth'] }}</div>
                         </div>
                     </div>
@@ -139,11 +139,11 @@
                         <table class="data-table">
                             <thead>
                                 <tr>
-                                    <th class="col-name">CUSTOMER NAME</th>
-                                    <th class="col-contact">CONTACT INFO</th>
-                                    <th class="col-purchases">TOTAL PURCHASES</th>
-                                    <th class="col-debt">TOTAL DEBT</th>
-                                    <th class="col-actions">ACTIONS</th>
+                                    <th class="col-name">ឈ្មោះអតិថិជន</th>
+                                    <th class="col-contact">ព័ត៌មានទំនាក់ទំនង</th>
+                                    <th class="col-purchases">ការទិញចូលសរុប</th>
+                                    <th class="col-debt">បំណុលសរុប</th>
+                                    <th class="col-actions">សកម្មភាព</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -184,7 +184,7 @@
                                         </td>
                                         <td class="col-actions">
                                             <button class="view-history" onclick="loadHistory({{ $c['id'] }})">
-                                                ✎ VIEW HISTORY
+                                                ✎ មើលប្រវត្តិ
                                             </button>
                                         </td>
                                     </tr>
@@ -205,7 +205,7 @@
                 {{-- Right: purchase history panel --}}
                 <aside class="history-panel" id="historyPanel">
     <div class="history-head">
-        <h2>PURCHASE HISTORY</h2>
+        <h2>ប្រវត្តិការទិញ</h2>
         <button class="history-close" onclick="closeHistory()">✕</button>
     </div>
     <div class="history-body-scroll">

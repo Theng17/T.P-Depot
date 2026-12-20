@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <title>Suppliers — DEPOT</title>
+    <title>អ្នកផ្គត់ផ្គង់ — DEPOT</title>
     <link rel="stylesheet" href="{{ asset('css/suppliers.css') }}">
     <script src="{{ asset('js/theme.js') }}"></script>
 </head>
@@ -17,21 +17,21 @@
     <aside class="sidebar">
         <div class="logo"><img src="{{ asset('image/logo.png') }}" alt="T.P Depot" class="logo-img"><span class="logo-text">T.P Depot</span></div>
         <nav class="nav">
-            <a href="{{ route('dashboard') }}" class="nav-item"><span class="nav-ic">▦</span> Dashboard</a>
-            <a href="{{ route('inventory.index') }}" class="nav-item"><span class="nav-ic">▤</span> Inventory</a>
-            <a href="{{ route('purchases.index') }}" class="nav-item"><span class="nav-ic">📥</span> Purchases</a>
-            <a href="{{ route('suppliers.index') }}" class="nav-item active"><span class="nav-ic">🚚</span> Suppliers</a>
+            <a href="{{ route('dashboard') }}" class="nav-item"><span class="nav-ic">▦</span> ផ្ទាំងគ្រប់គ្រង</a>
+            <a href="{{ route('inventory.index') }}" class="nav-item"><span class="nav-ic">▤</span> ស្តុកទំនិញ</a>
+            <a href="{{ route('purchases.index') }}" class="nav-item"><span class="nav-ic">📥</span> ការទិញចូល</a>
+            <a href="{{ route('suppliers.index') }}" class="nav-item active"><span class="nav-ic">🚚</span> អ្នកផ្គត់ផ្គង់</a>
             @if (auth()->user()->isAdmin())
-                <a href="{{ route('sales.index') }}" class="nav-item"><span class="nav-ic">🛒</span> Sales</a>
-                <a href="{{ route('customers.index') }}" class="nav-item"><span class="nav-ic">👥</span> Customers</a>
-                <a href="{{ route('reports.index') }}" class="nav-item"><span class="nav-ic">📄</span> Reports</a>
-                <div class="nav-section">ADMIN CONTROL</div>
-                <a href="{{ route('settings.index') }}" class="nav-item"><span class="nav-ic">⚙</span> Settings</a>
+                <a href="{{ route('sales.index') }}" class="nav-item"><span class="nav-ic">🛒</span> ការលក់</a>
+                <a href="{{ route('customers.index') }}" class="nav-item"><span class="nav-ic">👥</span> អតិថិជន</a>
+                <a href="{{ route('reports.index') }}" class="nav-item"><span class="nav-ic">📄</span> របាយការណ៍</a>
+                <div class="nav-section">ការគ្រប់គ្រងអ្នកគ្រប់គ្រង</div>
+                <a href="{{ route('settings.index') }}" class="nav-item"><span class="nav-ic">⚙</span> ការកំណត់</a>
             @endif
         </nav>
         <form method="POST" action="{{ route('logout') }}" class="logout">
             @csrf
-            <button type="submit" class="logout-btn">⏻ Logout</button>
+            <button type="submit" class="logout-btn">⏻ ចាកចេញ</button>
         </form>
     </aside>
 
@@ -41,40 +41,40 @@
 
         <header class="page-head">
             <div>
-                <h1 class="page-title">Suppliers</h1>
+                <h1 class="page-title">អ្នកផ្គត់ផ្គង់</h1>
                 <p class="page-sub">គ្រប់គ្រងអ្នកផ្គត់ផ្គង់ទំនិញ និងបំណុលដែលយើងជំពាក់</p>
             </div>
             <div class="head-actions">
                 <form method="GET" action="{{ route('suppliers.index') }}" class="search">
-                    <input type="text" name="search" value="{{ $searchTerm }}" placeholder="Search suppliers...">
+                    <input type="text" name="search" value="{{ $searchTerm }}" placeholder="ស្វែងរកអ្នកផ្គត់ផ្គង់...">
                 </form>
-                <button class="add-btn" onclick="openModal()">+ ADD SUPPLIER</button>
+                <button class="add-btn" onclick="openModal()">+ បន្ថែមអ្នកផ្គត់ផ្គង់</button>
             </div>
         </header>
 
         @php $isStockKeeper = auth()->user()->isStockKeeper(); @endphp
 
         <section class="stats">
-            <div class="stat-card"><div class="stat-label">TOTAL SUPPLIERS</div><div class="stat-value">{{ $stats['total'] }}</div></div>
+            <div class="stat-card"><div class="stat-label">អ្នកផ្គត់ផ្គង់សរុប</div><div class="stat-value">{{ $stats['total'] }}</div></div>
             @unless ($isStockKeeper)
-            <div class="stat-card"><div class="stat-label">TOTAL PURCHASED</div><div class="stat-value">${{ number_format($stats['purchased'], 2) }}</div></div>
-            <div class="stat-card"><div class="stat-label">WE OWE (OUTSTANDING)</div><div class="stat-value orange">${{ number_format($stats['outstanding'], 2) }}</div></div>
+            <div class="stat-card"><div class="stat-label">ការទិញសរុប</div><div class="stat-value">${{ number_format($stats['purchased'], 2) }}</div></div>
+            <div class="stat-card"><div class="stat-label">យើងជំពាក់ (នៅសល់)</div><div class="stat-value orange">${{ number_format($stats['outstanding'], 2) }}</div></div>
             @endunless
-            <div class="stat-card"><div class="stat-label">NEW THIS MONTH</div><div class="stat-value">{{ $stats['newThisMonth'] }}</div></div>
+            <div class="stat-card"><div class="stat-label">ថ្មីក្នុងខែនេះ</div><div class="stat-value">{{ $stats['newThisMonth'] }}</div></div>
         </section>
 
         <div class="panel">
             <table class="data-table">
                 <thead>
                     <tr>
-                        <th class="col-name">SUPPLIER</th>
-                        <th class="col-contact">CONTACT</th>
-                        <th class="col-orders">ORDERS</th>
+                        <th class="col-name">អ្នកផ្គត់ផ្គង់</th>
+                        <th class="col-contact">ទំនាក់ទំនង</th>
+                        <th class="col-orders">ការបញ្ជាទិញ</th>
                         @unless ($isStockKeeper)
-                        <th class="col-total">TOTAL PURCHASED</th>
-                        <th class="col-balance">WE OWE</th>
+                        <th class="col-total">ការទិញសរុប</th>
+                        <th class="col-balance">យើងជំពាក់</th>
                         @endunless
-                        <th class="col-actions">ACTIONS</th>
+                        <th class="col-actions">សកម្មភាព</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -143,19 +143,19 @@
                     <div class="alert-error"><ul>@foreach ($errors->all() as $e)<li>{{ $e }}</li>@endforeach</ul></div>
                 @endif
                 <div class="form-group">
-                    <label>Supplier Name *</label>
+                    <label>ឈ្មោះអ្នកផ្គត់ផ្គង់ *</label>
                     <input type="text" name="name" id="f_name" value="{{ old('name') }}" required>
                 </div>
                 <div class="form-row">
-                    <div class="form-group"><label>Phone</label><input type="text" name="phone" id="f_phone" value="{{ old('phone') }}"></div>
-                    <div class="form-group"><label>Email</label><input type="email" name="email" id="f_email" value="{{ old('email') }}"></div>
+                    <div class="form-group"><label>ទូរស័ព្ទ</label><input type="text" name="phone" id="f_phone" value="{{ old('phone') }}"></div>
+                    <div class="form-group"><label>អ៊ីមែល</label><input type="email" name="email" id="f_email" value="{{ old('email') }}"></div>
                 </div>
-                <div class="form-group"><label>Address</label><textarea name="address" id="f_address" rows="2">{{ old('address') }}</textarea></div>
-                <div class="form-group"><label>Note</label><textarea name="note" id="f_note" rows="2">{{ old('note') }}</textarea></div>
+                <div class="form-group"><label>អាសយដ្ឋាន</label><textarea name="address" id="f_address" rows="2">{{ old('address') }}</textarea></div>
+                <div class="form-group"><label>កំណត់ចំណាំ</label><textarea name="note" id="f_note" rows="2">{{ old('note') }}</textarea></div>
             </div>
             <div class="modal-actions">
-                <button type="button" class="btn-cancel" onclick="closeModal()">Cancel</button>
-                <button type="submit" class="btn-save">Save Supplier</button>
+                <button type="button" class="btn-cancel" onclick="closeModal()">បោះបង់</button>
+                <button type="submit" class="btn-save">រក្សាទុកអ្នកផ្គត់ផ្គង់</button>
             </div>
         </form>
     </div>

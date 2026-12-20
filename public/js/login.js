@@ -40,7 +40,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 return;
             }
             submitBtn.disabled = true;
-            submitBtn.textContent = "SIGNING IN...";
+            submitBtn.textContent = "កំពុងចូលប្រព័ន្ធ...";
         });
     }
 });

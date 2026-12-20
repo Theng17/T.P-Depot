@@ -163,6 +163,6 @@ async function confirmRepay() {
             alert("បញ្ហា: " + (data.message || "មិនអាចសងបាន"));
         }
     } catch (err) {
-        alert("Connection error: " + err.message);
+        alert("បញ្ហាការតភ្ជាប់៖ " + err.message);
     }
 }

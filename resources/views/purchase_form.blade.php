@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <title>New Purchase — DEPOT</title>
+    <title>ការទិញចូលថ្មី — DEPOT</title>
     <link rel="stylesheet" href="{{ asset('css/purchases.css') }}">
     <script src="{{ asset('js/theme.js') }}"></script>
 </head>
@@ -18,10 +18,10 @@
     <main class="main">
         <header class="page-head">
             <div>
-                <h1 class="page-title">New Purchase</h1>
+                <h1 class="page-title">ការទិញចូលថ្មី</h1>
                 <p class="page-sub">ទិញទំនិញចូលពីអ្នកផ្គត់ផ្គង់ ស្តុកនឹងត្រូវបូកចូលស្វ័យប្រវត្តិ</p>
             </div>
-            <a href="{{ route('purchases.index') }}" class="back-link">← Back</a>
+            <a href="{{ route('purchases.index') }}" class="back-link">← ត្រឡប់ក្រោយ</a>
         </header>
 
         @if ($errors->any())
@@ -46,24 +46,24 @@
                         <h2 class="panel-title">ព័ត៌មានទូទៅ</h2>
                         <div class="form-grid">
                             <div class="form-group">
-                                <label>Reference No</label>
+                                <label>លេខយោង</label>
                                 <input type="text" value="{{ $nextRef }}" readonly>
                             </div>
                             <div class="form-group">
-                                <label>Purchase Date</label>
+                                <label>ថ្ងៃទិញ</label>
                                 <input type="date" name="purchase_date" value="{{ old('purchase_date', now()->format('Y-m-d')) }}">
                             </div>
                             <div class="form-group full">
-                                <label>Supplier *</label>
+                                <label>អ្នកផ្គត់ផ្គង់ *</label>
                                 <select name="supplier_id" required>
-                                    <option value="">-- Select Supplier --</option>
+                                    <option value="">-- ជ្រើសរើសអ្នកផ្គត់ផ្គង់ --</option>
                                     @foreach ($suppliers as $s)
                                         <option value="{{ $s->id }}" {{ old('supplier_id') == $s->id ? 'selected' : '' }}>{{ $s->name }}</option>
                                     @endforeach
                                 </select>
                             </div>
                             <div class="form-group full">
-                                <label>Note</label>
+                                <label>កំណត់ចំណាំ</label>
                                 <textarea name="note" rows="2">{{ old('note') }}</textarea>
                             </div>
                         </div>
@@ -75,11 +75,11 @@
                         <table class="items-table{{ $isStockKeeper ? ' sk-mode' : '' }}">
                             <thead>
                                 <tr>
-                                    <th class="it-product">PRODUCT</th>
-                                    <th class="it-qty">QTY</th>
+                                    <th class="it-product">ផលិតផល</th>
+                                    <th class="it-qty">ចំនួន</th>
                                     @unless ($isStockKeeper)
-                                    <th class="it-cost">COST ($)</th>
-                                    <th class="it-sub text-right">SUBTOTAL</th>
+                                    <th class="it-cost">តម្លៃដើម ($)</th>
+                                    <th class="it-sub text-right">សរុបរង</th>
                                     @endunless
                                     <th class="it-x"></th>
                                 </tr>
@@ -103,12 +103,12 @@
                             <h2 class="panel-title">ការទូទាត់</h2>
 
                             <div class="total-row grand">
-                                <span>Total</span>
+                                <span>សរុប</span>
                                 <span id="totalAmount">$0.00</span>
                             </div>
 
                             <div class="form-group">
-                                <label>ចំនួនបានបង់ (Paid) *</label>
+                                <label>ចំនួនបានបង់ *</label>
                                 <input type="text" inputmode="decimal" data-numeric name="paid_amount" id="paidInput" value="{{ old('paid_amount', 0) }}" required>
                             </div>
                             <div class="quick-row">
@@ -119,18 +119,18 @@
                             <div class="form-group">
                                 <label>វិធីបង់ប្រាក់</label>
                                 <select name="payment_method">
-                                    <option value="cash" {{ old('payment_method') === 'cash' ? 'selected' : '' }}>Cash</option>
-                                    <option value="bank" {{ old('payment_method') === 'bank' ? 'selected' : '' }}>Bank (ABA / ACLEDA / Wing / Other Bank)</option>
+                                    <option value="cash" {{ old('payment_method') === 'cash' ? 'selected' : '' }}>សាច់ប្រាក់</option>
+                                    <option value="bank" {{ old('payment_method') === 'bank' ? 'selected' : '' }}>ធនាគារ (ABA / ACLEDA / Wing / ធនាគារផ្សេង)</option>
                                 </select>
                             </div>
 
                             <div class="total-row debt-row" id="debtRow">
-                                <span>នៅជំពាក់ (Debt)</span>
+                                <span>នៅជំពាក់</span>
                                 <span id="debtAmount">$0.00</span>
                             </div>
 
                             <div class="form-group" id="dueField" style="display:none">
-                                <label>ថ្ងៃកំណត់សង (Due Date)</label>
+                                <label>ថ្ងៃកំណត់សង</label>
                                 <input type="date" name="due_date" id="dueDate" value="{{ old('due_date') }}">
                             </div>
 

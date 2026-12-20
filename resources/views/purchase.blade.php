@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <title>Purchases — DEPOT</title>
+    <title>ការទិញចូល — DEPOT</title>
     <link rel="stylesheet" href="{{ asset('css/purchases.css') }}">
     <script src="{{ asset('js/theme.js') }}"></script>
 </head>
@@ -21,28 +21,28 @@
 
         <header class="page-head">
             <div>
-                <h1 class="page-title">Purchases</h1>
+                <h1 class="page-title">ការទិញចូល</h1>
                 <p class="page-sub">ការទិញទំនិញចូលពីអ្នកផ្គត់ផ្គង់ និងបំណុលដែលយើងជំពាក់</p>
             </div>
             <div class="head-actions">
                 <form method="GET" action="{{ route('purchases.index') }}" class="search">
-                    <input type="text" name="search" value="{{ $searchTerm }}" placeholder="Search reference / supplier...">
+                    <input type="text" name="search" value="{{ $searchTerm }}" placeholder="ស្វែងរកលេខយោង / អ្នកផ្គត់ផ្គង់...">
                 </form>
-                <a href="{{ route('purchases.create') }}" class="add-btn">+ NEW PURCHASE</a>
+                <a href="{{ route('purchases.create') }}" class="add-btn">+ ការទិញចូលថ្មី</a>
             </div>
         </header>
 
         @php $isStockKeeper = auth()->user()->isStockKeeper(); @endphp
 
         <section class="stats">
-            <div class="stat-card"><div class="stat-label">TOTAL ORDERS</div><div class="stat-value">{{ $stats['count'] }}</div></div>
+            <div class="stat-card"><div class="stat-label">ការបញ្ជាទិញសរុប</div><div class="stat-value">{{ $stats['count'] }}</div></div>
             @if ($isStockKeeper)
                 <div class="stat-card">
-                    <div class="stat-label">STOCK KEEPER</div>
+                    <div class="stat-label">អ្នកគ្រប់គ្រងស្តុក</div>
                     <div class="stat-value">{{ auth()->user()->name }}</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-label">ORDERS THIS MONTH</div>
+                    <div class="stat-label">ការបញ្ជាទិញខែនេះ</div>
                     <div class="stat-row">
                         <div class="stat-value">{{ $stats['ordersThisMonth'] }}</div>
                         <span class="badge {{ $stats['ordersGrowthPercent'] >= 0 ? 'up' : 'down' }}">
@@ -52,9 +52,9 @@
                     <div class="sub">ធៀបនឹងខែមុន</div>
                 </div>
             @else
-                <div class="stat-card"><div class="stat-label">TOTAL PURCHASED</div><div class="stat-value">${{ number_format($stats['total'], 2) }}</div></div>
-                <div class="stat-card"><div class="stat-label">THIS MONTH</div><div class="stat-value">${{ number_format($stats['thisMonth'], 2) }}</div></div>
-                <div class="stat-card"><div class="stat-label">WE OWE (OUTSTANDING)</div><div class="stat-value orange">${{ number_format($stats['debt'], 2) }}</div></div>
+                <div class="stat-card"><div class="stat-label">ការទិញសរុប</div><div class="stat-value">${{ number_format($stats['total'], 2) }}</div></div>
+                <div class="stat-card"><div class="stat-label">ខែនេះ</div><div class="stat-value">${{ number_format($stats['thisMonth'], 2) }}</div></div>
+                <div class="stat-card"><div class="stat-label">យើងជំពាក់ (នៅសល់)</div><div class="stat-value orange">${{ number_format($stats['debt'], 2) }}</div></div>
             @endif
         </section>
 
@@ -62,16 +62,16 @@
             <table class="data-table">
                 <thead>
                     <tr>
-                        <th>REFERENCE</th>
-                        <th>SUPPLIER</th>
-                        <th>DATE</th>
+                        <th>លេខយោង</th>
+                        <th>អ្នកផ្គត់ផ្គង់</th>
+                        <th>កាលបរិច្ឆេទ</th>
                         @unless ($isStockKeeper)
-                        <th>TOTAL</th>
-                        <th>PAID</th>
-                        <th>DEBT</th>
-                        <th>STATUS</th>
+                        <th>សរុប</th>
+                        <th>បានបង់</th>
+                        <th>បំណុល</th>
+                        <th>ស្ថានភាព</th>
                         @endunless
-                        <th>ACTIONS</th>
+                        <th>សកម្មភាព</th>
                     </tr>
                 </thead>
                 <tbody>

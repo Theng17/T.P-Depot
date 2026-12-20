@@ -107,7 +107,7 @@ document.addEventListener("DOMContentLoaded", function () {
                         showAlert(createAlert, data.message, "success");
                     } else if (status === 422) {
                         const messages = Object.values(data.errors || {}).flat().join("<br>");
-                        showAlert(createAlert, messages || "Validation error", "error");
+                        showAlert(createAlert, messages || "ទិន្នន័យមិនត្រឹមត្រូវ", "error");
                     } else {
                         showAlert(createAlert, data.message || "មានបញ្ហា", "error");
                     }
@@ -264,7 +264,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     closeEditModal();
                 } else if (status === 422) {
                     const messages = Object.values(data.errors || {}).flat().join("<br>");
-                    showAlert(editAlert, messages || "Validation error", "error");
+                    showAlert(editAlert, messages || "ទិន្នន័យមិនត្រឹមត្រូវ", "error");
                 } else {
                     showAlert(editAlert, data.message || "មានបញ្ហា", "error");
                 }

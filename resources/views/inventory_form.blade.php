@@ -20,31 +20,31 @@
                 <span class="logo-text">T.P Depot</span>
             </div>
             <nav class="nav">
-                <a href="{{ route('dashboard') }}" class="nav-item"><span class="nav-ic">▦</span> Dashboard</a>
+                <a href="{{ route('dashboard') }}" class="nav-item"><span class="nav-ic">▦</span> ផ្ទាំងគ្រប់គ្រង</a>
                 @if (auth()->user()->isAdmin() || auth()->user()->isStockKeeper())
                 <a href="{{ route('inventory.index') }}" class="nav-item active"><span class="nav-ic">▤</span>
-                    Inventory</a>
+                    ស្តុកទំនិញ</a>
                 @endif
                 @if (auth()->user()->isAdmin() || auth()->user()->isCashier())
-                <a href="{{ route('sales.index') }}" class="nav-item"><span class="nav-ic">🛒</span> Sales</a>
-                <a href="{{ route('customers.index') }}" class="nav-item"><span class="nav-ic">👥</span> Customers</a>
+                <a href="{{ route('sales.index') }}" class="nav-item"><span class="nav-ic">🛒</span> ការលក់</a>
+                <a href="{{ route('customers.index') }}" class="nav-item"><span class="nav-ic">👥</span> អតិថិជន</a>
                 @endif
                 @if (auth()->user()->isAdmin())
-                <a href="{{ route('reports.index') }}" class="nav-item"><span class="nav-ic">📄</span> Reports</a>
-                <div class="nav-section">ADMIN CONTROL</div>
-                <a href="{{ route('settings.index') }}" class="nav-item"><span class="nav-ic">⚙</span> Settings</a>
+                <a href="{{ route('reports.index') }}" class="nav-item"><span class="nav-ic">📄</span> របាយការណ៍</a>
+                <div class="nav-section">ការគ្រប់គ្រងអ្នកគ្រប់គ្រង</div>
+                <a href="{{ route('settings.index') }}" class="nav-item"><span class="nav-ic">⚙</span> ការកំណត់</a>
                 @endif
             </nav>
             <form method="POST" action="{{ route('logout') }}" class="logout">
                 @csrf
-                <button type="submit" class="logout-btn">⏻ Logout</button>
+                <button type="submit" class="logout-btn">⏻ ចាកចេញ</button>
             </form>
         </aside>
 
         <main class="main">
             <header class="topbar">
                 <h1 class="page-title">{{ $product ? 'Edit Product' : 'Add New Product' }}</h1>
-                <a href="{{ route('inventory.index') }}" class="back-link" style="margin-left:auto">← Back</a>
+                <a href="{{ route('inventory.index') }}" class="back-link" style="margin-left:auto">← ត្រឡប់ក្រោយ</a>
             </header>
 
             <div class="panel form-panel">
@@ -62,11 +62,11 @@
 
                     <div class="form-grid">
                         <div class="form-group full">
-                            <label>Product Name *</label>
+                            <label>ឈ្មោះផលិតផល *</label>
                             <input type="text" name="name" value="{{ old('name', $product->name ?? '') }}" required>
                         </div>
                         <div class="form-group full">
-                            <label>Product Image</label>
+                            <label>រូបភាពផលិតផល</label>
                             @if ($product && $product->image)
                                 <img src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->name }}"
                                     style="width:80px;height:80px;object-fit:cover;border-radius:8px;margin-bottom:8px;">
@@ -74,9 +74,9 @@
                             <input type="file" name="image" accept="image/*">
                         </div>
                         <div class="form-group">
-                            <label>Category *</label>
+                            <label>ប្រភេទ *</label>
                             <select name="category_id" required>
-                                <option value="">-- Select --</option>
+                                <option value="">-- ជ្រើសរើស --</option>
                                 @foreach ($categories as $cat)
                                     <option value="{{ $cat->id }}" {{ old('category_id', $product->category_id ?? '') == $cat->id ? 'selected' : '' }}>
                                         {{ $cat->name }}
@@ -85,43 +85,43 @@
                             </select>
                         </div>
                         <div class="form-group">
-                            <label> SKU / Code</label>
+                            <label> SKU / កូដ</label>
                             <input type="text" name="code" value="{{ old('code', $product->code ?? '') }}"
-                                placeholder="Auto if empty">
+                                placeholder="ស្វ័យប្រវត្តិ បើទទេ">
                         </div>
                         <div class="form-group">
-                            <label>Unit *</label>
+                            <label>ឯកតា *</label>
                             <input type="text" name="unit" value="{{ old('unit', $product->unit ?? '') }}"
-                                placeholder="Bags, Units, Pcs..." required>
+                                placeholder="ឧ. ថង់ ឯកតា ដុំ..." required>
                         </div>
                         @if ($product)
                             <div class="form-group">
-                                <label>Stock Quantity *</label>
+                                <label>បរិមាណស្តុក *</label>
                                 <input type="text" inputmode="decimal" data-numeric name="stock_qty"
                                     value="{{ old('stock_qty', $product->stock_qty ?? '') }}" placeholder="0" required>
                             </div>
                         @endif
                         @unless (auth()->user()->isStockKeeper())
                         <div class="form-group">
-                            <label>Cost Price ($) *</label>
+                            <label>តម្លៃដើម ($) *</label>
                             <input type="text" inputmode="decimal" data-numeric name="cost_price"
                                 value="{{ old('cost_price', $product->cost_price ?? '') }}" placeholder="0.00" required>
                         </div>
                         <div class="form-group">
-                            <label>Sell Price ($) *</label>
+                            <label>តម្លៃលក់ ($) *</label>
                             <input type="text" inputmode="decimal" data-numeric name="sell_price"
                                 value="{{ old('sell_price', $product->sell_price ?? '') }}" placeholder="0.00" required>
                         </div>
                         @endunless
                         <div class="form-group">
-                            <label>Low Stock Alert *</label>
+                            <label>ជូនដំណឹងស្តុកទាប *</label>
                             <input type="text" inputmode="numeric" data-numeric="integer" name="stock_alert"
                                 value="{{ old('stock_alert', $product->stock_alert ?? 10) }}" required>
                         </div>
                     </div>
 
                     <div class="form-actions">
-                        <a href="{{ route('inventory.index') }}" class="btn-cancel">Cancel</a>
+                        <a href="{{ route('inventory.index') }}" class="btn-cancel">បោះបង់</a>
                         <button type="submit" class="btn-save">{{ $product ? 'Update' : 'Save' }} Product</button>
                     </div>
                 </form>

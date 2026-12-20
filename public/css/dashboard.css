@@ -10,7 +10,7 @@
     --border: #2a3647;
     --text: #e2e8f0;
     --muted: #64748b;
-    --orange: #f97316;
+    --orange: var(--orange);
     --green: #10b981;
 }
 body {
@@ -73,7 +73,7 @@ body {
     color: var(--text);
 }
 .nav-item.active {
-    background: rgba(249, 115, 22, 0.12);
+    background: rgba(var(--orange-rgb), 0.12);
     color: var(--orange);
     font-weight: 600;
 }
@@ -275,7 +275,7 @@ body {
     padding: 18px;
 }
 .stat-card.alert-card {
-    border-color: rgba(249, 115, 22, 0.4);
+    border-color: rgba(var(--orange-rgb), 0.4);
 }
 .stat-label {
     font-size: 11px;
@@ -306,7 +306,7 @@ body {
     color: var(--green);
 }
 .badge.warn {
-    background: rgba(249, 115, 22, 0.15);
+    background: rgba(var(--orange-rgb), 0.15);
     color: var(--orange);
 }
 
@@ -448,7 +448,7 @@ body {
     color: #ef4444;
 }
 .tag-warning {
-    background: rgba(249, 115, 22, 0.15);
+    background: rgba(var(--orange-rgb), 0.15);
     color: var(--orange);
 }
 .delivery-list {
@@ -464,7 +464,7 @@ body {
 .delivery-ic {
     width: 36px;
     height: 36px;
-    background: rgba(249, 115, 22, 0.12);
+    background: rgba(var(--orange-rgb), 0.12);
     border-radius: 8px;
     display: flex;
     align-items: center;
@@ -507,8 +507,8 @@ body {
     display: flex;
     align-items: center;
     gap: 16px;
-    background: rgba(249, 115, 22, 0.1);
-    border: 1px solid rgba(249, 115, 22, 0.35);
+    background: rgba(var(--orange-rgb), 0.1);
+    border: 1px solid rgba(var(--orange-rgb), 0.35);
     border-radius: 12px;
     padding: 16px 20px;
     margin-bottom: 20px;
@@ -522,7 +522,7 @@ body {
 .alert-title {
     font-size: 14px;
     font-weight: 600;
-    color: #f97316;
+    color: var(--orange);
 }
 .alert-list {
     display: flex;
@@ -535,7 +535,7 @@ body {
     color: #94a3b8;
 }
 .alert-action {
-    color: #f97316;
+    color: var(--orange);
     text-decoration: none;
     font-size: 13px;
     font-weight: 600;

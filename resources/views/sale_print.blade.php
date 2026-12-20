@@ -16,15 +16,15 @@
 
         {{-- Back button (មិន print) --}}
         <div class="action-bar">
-            <button class="btn-back" onclick="history.back()">← ត្រឡប់ក្រោយ (Back)</button>
-            <button class="btn-print" id="printBtn">🖨 បោះពុម្ព (Print)</button>
+            <button class="btn-back" onclick="history.back()">← ត្រឡប់ក្រោយ</button>
+            <button class="btn-print" id="printBtn">🖨 បោះពុម្ព</button>
         </div>
 
         <div class="invoice">
             {{-- Title --}}
             <div class="inv-title">
                 <h1>វិក្កយបត្រ</h1>
-                <h2>Invoice</h2>
+                <h2>វិក្កយបត្រ</h2>
             </div>
 
             {{-- Header: shop + invoice no --}}
@@ -34,9 +34,9 @@
                     <div class="shop-desc">ហាងលក់សម្ភារៈសំណង់គ្រប់ប្រភេទ</div>
                 </div>
                 <div class="inv-meta">
-                    <div><b>No:</b> {{ $sale->invoice_no }}</div>
-                    <div><b>Date:</b> {{ $sale->sale_date->format('d/m/Y') }}</div>
-                    <div><b>Time:</b> {{ $sale->sale_date->format('H:i:s') }}</div>
+                    <div><b>លេខ៖</b> {{ $sale->invoice_no }}</div>
+                    <div><b>កាលបរិច្ឆេទ៖</b> {{ $sale->sale_date->format('d/m/Y') }}</div>
+                    <div><b>ម៉ោង៖</b> {{ $sale->sale_date->format('H:i:s') }}</div>
                 </div>
             </div>
 
@@ -46,17 +46,17 @@
                     <div class="info-label">អាស័យដ្ឋាន</div>
                     <div>ផ្សារប្រឡាយ ភូមិអង្គប្ញ៉ាង</div>
                     <div>ឃុំប្រឡាយ ស្រុកសណ្ដាន់ ខេត្តកំពង់ធំ</div>
-                    <div class="tel"><b>Tel: 017 22 35 77</b></div>
+                    <div class="tel"><b>ទូរស័ព្ទ៖ 017 22 35 77</b></div>
                     <div class="tel"><b>: 097 364 2264</b></div>
                     <div class="tel"><b>: 097 364 2364</b></div>
                 </div>
                 <div class="cust">
                     <div class="cust-row">
-                        <span class="info-label">ឈ្មោះអតិថិជន<br>Customer</span>
+                        <span class="info-label">ឈ្មោះអតិថិជន<br>អតិថិជន</span>
                         <span>: {{ $sale->customer->name ?? 'Walk-in' }}</span>
                     </div>
                     <div class="cust-row">
-                        <span class="info-label">លេខទូរស័ព្ទ<br>Phone Number</span>
+                        <span class="info-label">លេខទូរស័ព្ទ<br>លេខទូរស័ព្ទ</span>
                         <span>: <b>{{ $sale->customer->phone ?? '-' }}</b></span>
                     </div>
                 </div>
@@ -66,12 +66,12 @@
             <table class="inv-table">
                 <thead>
                     <tr>
-                        <th class="col-no">No</th>
-                        <th class="col-code">ឈ្មោះផលិតផល<br>Product Name</th>
-                        <th class="col-qty">បរិមាណ<br>Quantity</th>
-                        <th class="col-price">តម្លៃ<br>Price</th>
-                        <th class="col-total">សរុប<br>Total</th>
-                        <th class="col-remark">សម្គាល់<br>Remark</th>
+                        <th class="col-no">ទេ</th>
+                        <th class="col-code">ឈ្មោះផលិតផល<br>ឈ្មោះផលិតផល</th>
+                        <th class="col-qty">បរិមាណ<br>បរិមាណ</th>
+                        <th class="col-price">តម្លៃ<br>តម្លៃ</th>
+                        <th class="col-total">សរុប<br>សរុប</th>
+                        <th class="col-remark">សម្គាល់<br>កំណត់សម្គាល់</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -89,14 +89,14 @@
                     {{-- Deposit Received (បានបង់) --}}
                     <tr class="row-highlight">
                         <td colspan="4" class="label-cell">
-                            ទូទាត់មុន<br>Deposit Received
+                            ទូទាត់មុន<br>ប្រាក់កក់ដែលបានទទួល
                         </td>
                         <td colspan="2" class="center">${{ rtrim(rtrim(number_format($sale->paid, 2), '0'), '.') }}</td>
                     </tr>
                     {{-- Total --}}
                     <tr class="row-highlight">
                         <td colspan="4" class="label-cell">
-                            សរុប<br>Total
+                            សរុប<br>សរុប
                         </td>
                         <td colspan="2" class="center">${{ rtrim(rtrim(number_format($sale->total, 2), '0'), '.') }}
                         </td>
@@ -109,12 +109,12 @@
                 <div class="sign-box">
                     <div class="sign-line"></div>
                     <div>អតិថិជន</div>
-                    <div><b>Customer</b></div>
+                    <div><b>អតិថិជន</b></div>
                 </div>
                 <div class="sign-box">
                     <div class="sign-line"></div>
                     <div>អ្នកលក់</div>
-                    <div><b>Seller</b></div>
+                    <div><b>អ្នកលក់</b></div>
                 </div>
             </div>
         </div>

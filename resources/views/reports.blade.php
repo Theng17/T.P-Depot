@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>Reports & Analytics — DEPOT</title>
+    <title>របាយការណ៍ និងការវិភាគ — DEPOT</title>
     <link rel="stylesheet" href="{{ asset('css/reports.css') }}">
     <script src="{{ asset('js/theme.js') }}"></script>
 </head>
@@ -23,52 +23,52 @@
                 <span class="logo-text">T.P Depot</span>
             </div>
             <nav class="nav">
-                <a href="{{ route('dashboard') }}" class="nav-item"><span class="nav-ic">▦</span> Dashboard</a>
+                <a href="{{ route('dashboard') }}" class="nav-item"><span class="nav-ic">▦</span> ផ្ទាំងគ្រប់គ្រង</a>
                 @if (auth()->user()->isAdmin() || auth()->user()->isStockKeeper() || auth()->user()->isCashier())
-                <a href="{{ route('inventory.index') }}" class="nav-item"><span class="nav-ic">▤</span> Inventory</a>
+                <a href="{{ route('inventory.index') }}" class="nav-item"><span class="nav-ic">▤</span> ស្តុកទំនិញ</a>
                 @endif
                 @if (auth()->user()->isAdmin() || auth()->user()->isStockKeeper())
-                <a href="{{ route('purchases.index') }}" class="nav-item"><span class="nav-ic">📥</span> Purchases</a>
-                <a href="{{ route('suppliers.index') }}" class="nav-item"><span class="nav-ic">🚚</span> Suppliers</a>
+                <a href="{{ route('purchases.index') }}" class="nav-item"><span class="nav-ic">📥</span> ការទិញចូល</a>
+                <a href="{{ route('suppliers.index') }}" class="nav-item"><span class="nav-ic">🚚</span> អ្នកផ្គត់ផ្គង់</a>
                 @endif
                 @if (auth()->user()->isAdmin() || auth()->user()->isCashier())
-                <a href="{{ route('sales.index') }}" class="nav-item"><span class="nav-ic">🛒</span> Sales</a>
-                <a href="{{ route('customers.index') }}" class="nav-item"><span class="nav-ic">👥</span> Customers</a>
+                <a href="{{ route('sales.index') }}" class="nav-item"><span class="nav-ic">🛒</span> ការលក់</a>
+                <a href="{{ route('customers.index') }}" class="nav-item"><span class="nav-ic">👥</span> អតិថិជន</a>
                 @endif
                 @if (auth()->user()->isAdmin() || auth()->user()->isCashier())
                 <a href="{{ route('reports.index') }}" class="nav-item active"><span class="nav-ic">📄</span>
-                    Reports</a>
+                    របាយការណ៍</a>
                 @endif
                 @if (auth()->user()->isAdmin())
-                <div class="nav-section">ADMIN CONTROL</div>
-                <a href="{{ route('settings.index') }}" class="nav-item"><span class="nav-ic">⚙</span> Settings</a>
+                <div class="nav-section">ការគ្រប់គ្រងអ្នកគ្រប់គ្រង</div>
+                <a href="{{ route('settings.index') }}" class="nav-item"><span class="nav-ic">⚙</span> ការកំណត់</a>
                 @endif
             </nav>
             <form method="POST" action="{{ route('logout') }}" class="logout">
                 @csrf
-                <button type="submit" class="logout-btn">⏻ Logout</button>
+                <button type="submit" class="logout-btn">⏻ ចាកចេញ</button>
             </form>
         </aside>
 
         {{-- Main --}}
         <main class="main">
             <header class="topbar">
-                <h1 class="page-title">Reports & Analytics</h1>
+                <h1 class="page-title">របាយការណ៍ និងការវិភាគ</h1>
                 <div class="topbar-actions">
                     <form method="GET" action="{{ route('reports.index') }}" class="date-range">
                         <span class="date-ic">📅</span>
                         <select name="period" onchange="this.form.submit()">
-                            <option value="today" {{ $period === 'today' ? 'selected' : '' }}>Today</option>
-                            <option value="month" {{ $period === 'month' ? 'selected' : '' }}>This Month</option>
-                            <option value="quarter" {{ $period === 'quarter' ? 'selected' : '' }}>Last Quarter</option>
-                            <option value="year" {{ $period === 'year' ? 'selected' : '' }}>This Year</option>
+                            <option value="today" {{ $period === 'today' ? 'selected' : '' }}>ថ្ងៃនេះ</option>
+                            <option value="month" {{ $period === 'month' ? 'selected' : '' }}>ខែនេះ</option>
+                            <option value="quarter" {{ $period === 'quarter' ? 'selected' : '' }}>ត្រីមាសមុន</option>
+                            <option value="year" {{ $period === 'year' ? 'selected' : '' }}>ឆ្នាំនេះ</option>
                         </select>
                     </form>
                     @if (auth()->user()->isAdmin())
                     <a href="{{ route('reports.export', ['period' => $period]) }}"
                         class="btn-export">📄 PDF</a>
                     @endif
-                    <a href="{{ route('reports.z') }}" class="btn-export">🖨 Z-Report</a>
+                    <a href="{{ route('reports.z') }}" class="btn-export">🖨 របាយការណ៍ Z</a>
                 </div>
             </header>
 
@@ -79,7 +79,7 @@
                     <section class="stats">
                         <div class="stat-card">
                             <div class="stat-top">
-                                <span class="stat-label">Total Revenue</span>
+                                <span class="stat-label">ចំណូលសរុប</span>
                                 <span class="stat-ic green">📈</span>
                             </div>
                             <div class="stat-value">${{ number_format($stats['revenue'], 0) }}</div>
@@ -90,7 +90,7 @@
                         </div>
                         <div class="stat-card">
                             <div class="stat-top">
-                                <span class="stat-label">Gross Margin</span>
+                                <span class="stat-label">ប្រាក់ចំណេញដុល (%)</span>
                                 <span class="stat-ic orange">%</span>
                             </div>
                             <div class="stat-value">{{ $stats['margin'] }}%</div>
@@ -101,7 +101,7 @@
                         </div>
                         <div class="stat-card">
                             <div class="stat-top">
-                                <span class="stat-label">Total Orders</span>
+                                <span class="stat-label">ការបញ្ជាទិញសរុប</span>
                                 <span class="stat-ic blue">🛒</span>
                             </div>
                             <div class="stat-value">{{ number_format($stats['orders']) }}</div>
@@ -112,7 +112,7 @@
                         </div>
                         <div class="stat-card">
                             <div class="stat-top">
-                                <span class="stat-label">Avg. Order Value</span>
+                                <span class="stat-label">តម្លៃមធ្យមក្នុងមួយការបញ្ជាទិញ</span>
                                 <span class="stat-ic purple">📋</span>
                             </div>
                             <div class="stat-value">${{ number_format($stats['avg_order'], 2) }}</div>
@@ -128,7 +128,7 @@
                         <div class="panel chart-panel">
                             <div class="panel-head">
                                 <div>
-                                    <h2 class="panel-title">Revenue Overview</h2>
+                                    <h2 class="panel-title">ទិដ្ឋភាពចំណូល</h2>
                                     <p class="panel-sub">Sales vs. Profit — {{ $comparisonLabel }}</p>
                                 </div>
                             </div>
@@ -140,7 +140,7 @@
                         <div class="panel">
                             <div class="panel-head">
                                 <div>
-                                    <h2 class="panel-title">Split of Revenue by Category</h2>
+                                    <h2 class="panel-title">ការបែងចែកចំណូលតាមប្រភេទ</h2>
                                     <p class="panel-sub">{{ $comparisonLabel }}</p>
                                 </div>
                             </div>
@@ -154,17 +154,17 @@
                     {{-- Top selling --}}
                     <section class="panel">
                         <div class="panel-head">
-                            <h2 class="panel-title">Top Selling Materials</h2>
-                            <a href="{{ route('inventory.index') }}" class="link">View All</a>
+                            <h2 class="panel-title">សម្ភារៈលក់ដាច់បំផុត</h2>
+                            <a href="{{ route('inventory.index') }}" class="link">មើលទាំងអស់</a>
                         </div>
                         <table class="data-table">
                             <thead>
                                 <tr>
-                                    <th>PRODUCT</th>
-                                    <th>CATEGORY</th>
-                                    <th>QTY SOLD</th>
-                                    <th>REVENUE</th>
-                                    <th>MARGIN</th>
+                                    <th>ផលិតផល</th>
+                                    <th>ប្រភេទ</th>
+                                    <th>ចំនួនបានលក់</th>
+                                    <th>ចំណូល</th>
+                                    <th>ប្រាក់ចំណេញ</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -197,25 +197,25 @@
                 {{-- Right sidebar: Quick filters + Inventory snapshot --}}
                 <aside class="side-panel">
                     <div class="side-section">
-                        <h3 class="side-title">Quick Filters</h3>
+                        <h3 class="side-title">ការច្រោះរហ័ស</h3>
                         <a href="{{ route('reports.index', ['period' => 'today']) }}"
-                            class="filter-btn {{ $period === 'today' ? 'active' : '' }}">Today ›</a>
+                            class="filter-btn {{ $period === 'today' ? 'active' : '' }}">ថ្ងៃនេះ ›</a>
                         <a href="{{ route('reports.index', ['period' => 'month']) }}"
-                            class="filter-btn {{ $period === 'month' ? 'active' : '' }}">This Month ✓</a>
+                            class="filter-btn {{ $period === 'month' ? 'active' : '' }}">ខែនេះ ✓</a>
                         <a href="{{ route('reports.index', ['period' => 'quarter']) }}"
-                            class="filter-btn {{ $period === 'quarter' ? 'active' : '' }}">Last Quarter ›</a>
+                            class="filter-btn {{ $period === 'quarter' ? 'active' : '' }}">ត្រីមាសមុន ›</a>
                     </div>
 
                     <div class="side-section">
-                        <h3 class="side-title">Inventory Snapshot</h3>
+                        <h3 class="side-title">ទិដ្ឋភាពស្តុក</h3>
                         <div class="snap-row">
                             <span class="snap-dot green"></span>
-                            <span class="snap-label">Total Items</span>
+                            <span class="snap-label">ទំនិញសរុប</span>
                             <span class="snap-value">{{ number_format($snapshot['total_items']) }}</span>
                         </div>
                         <div class="snap-row">
                             <span class="snap-dot orange"></span>
-                            <span class="snap-label">Low Stock</span>
+                            <span class="snap-label">ស្តុកទាប</span>
                             <span class="snap-value">{{ $snapshot['low_stock'] }}</span>
                         </div>
                     </div>

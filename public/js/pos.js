@@ -323,7 +323,7 @@ async function confirmPayment() {
             alert("បញ្ហា: " + (data.message || "មិនអាចរក្សាទុកបាន"));
         }
     } catch (err) {
-        alert("Connection error: " + err.message);
+        alert("បញ្ហាការតភ្ជាប់៖ " + err.message);
     }
 }
 
