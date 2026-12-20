@@ -10,6 +10,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Customers — DEPOT</title>
     <link rel="stylesheet" href="{{ asset('css/customers.css') }}">
+    <script src="{{ asset('js/theme.js') }}"></script>
 </head>
 
 {{-- Repay Modal --}}
