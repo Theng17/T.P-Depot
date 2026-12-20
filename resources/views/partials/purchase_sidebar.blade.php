@@ -4,7 +4,7 @@
         <span class="logo-text">T.P Depot</span>
     </div>
     <nav class="nav">
-        <a href="{{ route('dashboard') }}" class="nav-item"><span class="nav-ic">▦</span> Dashboard</a>
+        <a href="{{ route('dashboard') }}" class="nav-item"><span class="nav-ic">▦</span> ផ្ទាំងគ្រប់គ្រង</a>
         @if (auth()->user()->isAdmin() || auth()->user()->isStockKeeper())
         <a href="{{ route('inventory.index') }}" class="nav-item"><span class="nav-ic">▤</span> Inventory</a>
         <a href="{{ route('purchases.index') }}" class="nav-item {{ request()->routeIs('purchases.*') ? 'active' : '' }}"><span class="nav-ic">📥</span> Purchases</a>

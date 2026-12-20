@@ -180,12 +180,12 @@
 
 <body>
     <div class="action-bar">
-        <button class="btn-back" onclick="history.back()">← Back</button>
-        <button class="btn-print" onclick="window.print()">🖨 Print / Save as PDF</button>
+        <button class="btn-back" onclick="history.back()">← ត្រឡប់ក្រោយ</button>
+        <button class="btn-print" onclick="window.print()">🖨 បោះពុម្ព / រក្សាទុកជា PDF</button>
     </div>
 
     <div class="report-header">
-        <h1>T.P DEPOT CONSTRUCTION</h1>
+        <h1>T.P DEPOT សំណង់</h1>
         <h2>{{ strtoupper($periodLabel) }} SALES REPORT</h2>
         <div class="sub">
             @if ($period === 'today')
@@ -198,28 +198,28 @@
 
     <table class="meta-table">
         <tr>
-            <td class="label">Report period</td>
+            <td class="label">រយៈពេលរបាយការណ៍</td>
             <td class="value">{{ $start->format('d M Y H:i') }} – {{ $end->format('H:i') }}</td>
-            <td class="label">Currency</td>
+            <td class="label">រូបិយប័ណ្ណ</td>
             <td class="value">USD</td>
         </tr>
         <tr>
-            <td class="label">Prepared for</td>
-            <td class="value">Management</td>
-            <td class="label">Report status</td>
-            <td class="value">Official</td>
+            <td class="label">រៀបចំសម្រាប់</td>
+            <td class="value">ការគ្រប់គ្រង</td>
+            <td class="label">ស្ថានភាពរបាយការណ៍</td>
+            <td class="value">ផ្លូវការ</td>
         </tr>
     </table>
 
-    <h2 class="section-title">1. Financial Summary</h2>
+    <h2 class="section-title">១. សង្ខេបហិរញ្ញវត្ថុ</h2>
     <table class="summary-grid">
         <thead>
             <tr>
-                <th>Total Revenue</th>
-                <th>Total Discount</th>
-                <th>Total Cost</th>
-                <th>Gross Profit</th>
-                <th>Profit Margin</th>
+                <th>ចំណូលសរុប</th>
+                <th>បញ្ចុះតម្លៃសរុប</th>
+                <th>តម្លៃដើមសរុប</th>
+                <th>ប្រាក់ចំណេញដុល</th>
+                <th>ប្រាក់ចំណេញ (%)</th>
             </tr>
         </thead>
         <tbody>
@@ -233,16 +233,16 @@
         </tbody>
     </table>
 
-    <h2 class="section-title">2. Sales by Product</h2>
+    <h2 class="section-title">២. ការលក់តាមផលិតផល</h2>
     <table>
         <thead>
             <tr>
-                <th>Product</th>
-                <th class="num">Qty</th>
-                <th>Unit</th>
-                <th class="num">Sell Price</th>
-                <th class="num">Total Amount</th>
-                <th class="num">Discount</th>
+                <th>ផលិតផល</th>
+                <th class="num">ចំនួន</th>
+                <th>ឯកតា</th>
+                <th class="num">តម្លៃលក់</th>
+                <th class="num">ទឹកប្រាក់សរុប</th>
+                <th class="num">បញ្ចុះតម្លៃ</th>
             </tr>
         </thead>
         <tbody>
@@ -257,12 +257,12 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="6" style="text-align:center">No sales in this period</td>
+                    <td colspan="6" style="text-align:center">គ្មានការលក់ក្នុងអំឡុងពេលនេះ</td>
                 </tr>
             @endforelse
             @if ($productBreakdown->isNotEmpty())
                 <tr class="total-row">
-                    <td>TOTAL</td>
+                    <td>សរុប</td>
                     <td class="num">—</td>
                     <td>—</td>
                     <td class="num">—</td>
@@ -273,14 +273,14 @@
         </tbody>
     </table>
 
-    <h2 class="section-title">3. Sales by Payment Method</h2>
+    <h2 class="section-title">៣. ការលក់តាមវិធីបង់ប្រាក់</h2>
     <table>
         <thead>
             <tr>
-                <th>Payment method</th>
-                <th class="num">Invoices</th>
-                <th class="num">Amount</th>
-                <th class="num">Share of revenue</th>
+                <th>វិធីបង់ប្រាក់</th>
+                <th class="num">វិក្កយបត្រ</th>
+                <th class="num">ទឹកប្រាក់</th>
+                <th class="num">ចំណែកនៃចំណូល</th>
             </tr>
         </thead>
         <tbody>
@@ -293,12 +293,12 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="4" style="text-align:center">No sales in this period</td>
+                    <td colspan="4" style="text-align:center">គ្មានការលក់ក្នុងអំឡុងពេលនេះ</td>
                 </tr>
             @endforelse
             @if ($methodBreakdown->isNotEmpty())
                 <tr class="total-row">
-                    <td>Total</td>
+                    <td>សរុប</td>
                     <td class="num">{{ $totals['invoices'] }}</td>
                     <td class="num">${{ number_format($totals['amount'], 2) }}</td>
                     <td class="num">100.00%</td>
@@ -310,9 +310,9 @@
     <table class="sign-table" style="margin-top: 30px">
         <thead>
             <tr>
-                <th>Prepared by</th>
-                <th>Checked by</th>
-                <th>Approved by</th>
+                <th>រៀបចំដោយ</th>
+                <th>ត្រួតពិនិត្យដោយ</th>
+                <th>អនុម័តដោយ</th>
             </tr>
         </thead>
         <tbody>
@@ -322,14 +322,14 @@
                 <td></td>
             </tr>
             <tr class="meta-line">
-                <td>Name: ________________</td>
-                <td>Name: ________________</td>
-                <td>Name: ________________</td>
+                <td>ឈ្មោះ៖ ________________</td>
+                <td>ឈ្មោះ៖ ________________</td>
+                <td>ឈ្មោះ៖ ________________</td>
             </tr>
             <tr class="meta-line">
-                <td>Date: ________________</td>
-                <td>Date: ________________</td>
-                <td>Date: ________________</td>
+                <td>កាលបរិច្ឆេទ៖ ________________</td>
+                <td>កាលបរិច្ឆេទ៖ ________________</td>
+                <td>កាលបរិច្ឆេទ៖ ________________</td>
             </tr>
         </tbody>
     </table>

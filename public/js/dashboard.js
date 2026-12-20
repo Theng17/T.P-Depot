@@ -22,7 +22,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 labels: labels,
                 datasets: [
                     {
-                        label: "Quantity Sold",
+                        label: "ចំនួនបានលក់",
                         data: weeklyData,
                         borderColor: "#f97316",
                         backgroundColor: gradient,

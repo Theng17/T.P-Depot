@@ -15,32 +15,32 @@
     <aside class="sidebar">
         <div class="logo"><img src="{{ asset('image/logo.png') }}" alt="T.P Depot" class="logo-img"><span class="logo-text">T.P Depot</span></div>
         <nav class="nav">
-            <a href="{{ route('dashboard') }}" class="nav-item"><span class="nav-ic">▦</span> Dashboard</a>
+            <a href="{{ route('dashboard') }}" class="nav-item"><span class="nav-ic">▦</span> ផ្ទាំងគ្រប់គ្រង</a>
             @if (auth()->user()->isAdmin() || auth()->user()->isStockKeeper())
-            <a href="{{ route('inventory.index') }}" class="nav-item"><span class="nav-ic">▤</span> Inventory</a>
-            <a href="{{ route('purchases.index') }}" class="nav-item"><span class="nav-ic">📥</span> Purchases</a>
-            <a href="{{ route('suppliers.index') }}" class="nav-item"><span class="nav-ic">🚚</span> Suppliers</a>
+            <a href="{{ route('inventory.index') }}" class="nav-item"><span class="nav-ic">▤</span> ស្តុកទំនិញ</a>
+            <a href="{{ route('purchases.index') }}" class="nav-item"><span class="nav-ic">📥</span> ការទិញចូល</a>
+            <a href="{{ route('suppliers.index') }}" class="nav-item"><span class="nav-ic">🚚</span> អ្នកផ្គត់ផ្គង់</a>
             @endif
             @if (auth()->user()->isAdmin() || auth()->user()->isCashier())
-            <a href="{{ route('sales.index') }}" class="nav-item"><span class="nav-ic">🛒</span> Sales</a>
-            <a href="{{ route('customers.index') }}" class="nav-item"><span class="nav-ic">👥</span> Customers</a>
+            <a href="{{ route('sales.index') }}" class="nav-item"><span class="nav-ic">🛒</span> ការលក់</a>
+            <a href="{{ route('customers.index') }}" class="nav-item"><span class="nav-ic">👥</span> អតិថិជន</a>
             @endif
             @if (auth()->user()->isAdmin())
-            <a href="{{ route('reports.index') }}" class="nav-item"><span class="nav-ic">📄</span> Reports</a>
-            <div class="nav-section">ADMIN CONTROL</div>
-            <a href="{{ route('settings.index') }}" class="nav-item active"><span class="nav-ic">⚙</span> Settings</a>
+            <a href="{{ route('reports.index') }}" class="nav-item"><span class="nav-ic">📄</span> របាយការណ៍</a>
+            <div class="nav-section">ការគ្រប់គ្រងអ្នកគ្រប់គ្រង</div>
+            <a href="{{ route('settings.index') }}" class="nav-item active"><span class="nav-ic">⚙</span> ការកំណត់</a>
             @endif
         </nav>
         <form method="POST" action="{{ route('logout') }}" class="logout">
             @csrf
-            <button type="submit" class="logout-btn">⏻ Logout</button>
+            <button type="submit" class="logout-btn">⏻ ចាកចេញ</button>
         </form>
     </aside>
 
     <main class="main">
         <header class="page-head">
             <h1 class="page-title">{{ $user ? 'Edit User' : 'Add New User' }}</h1>
-            <a href="{{ route('users.index') }}" class="back-link" style="margin-left:auto">← Back</a>
+            <a href="{{ route('users.index') }}" class="back-link" style="margin-left:auto">← ត្រឡប់ក្រោយ</a>
         </header>
 
         @if ($errors->any())
@@ -57,31 +57,31 @@
 
                 <div class="form-grid">
                     <div class="form-group full">
-                        <label>Full Name *</label>
+                        <label>ឈ្មោះពេញ *</label>
                         <input type="text" name="name" value="{{ old('name', $user->name ?? '') }}" autocomplete="off" required>
                     </div>
                     <div class="form-group">
-                        <label>Email *</label>
+                        <label>អ៊ីមែល *</label>
                         <input type="email" name="email" value="{{ old('email', $user->email ?? '') }}" autocomplete="off" required>
                     </div>
                     <div class="form-group">
-                        <label>Phone</label>
+                        <label>ទូរស័ព្ទ</label>
                         <input type="text" name="phone" value="{{ old('phone', $user->phone ?? '') }}" autocomplete="off">
                     </div>
                     <div class="form-group">
-                        <label>Role *</label>
+                        <label>តួនាទី *</label>
                         <select name="role" required>
-                            <option value="">-- Select Role --</option>
-                            <option value="cashier" {{ old('role', $user->role ?? '') === 'cashier' ? 'selected' : '' }}>Cashier</option>
-                            <option value="stock_keeper" {{ old('role', $user->role ?? '') === 'stock_keeper' ? 'selected' : '' }}>Stock Keeper</option>
+                            <option value="">-- ជ្រើសរើសតួនាទី --</option>
+                            <option value="cashier" {{ old('role', $user->role ?? '') === 'cashier' ? 'selected' : '' }}>អ្នកគិតលុយ</option>
+                            <option value="stock_keeper" {{ old('role', $user->role ?? '') === 'stock_keeper' ? 'selected' : '' }}>អ្នកគ្រប់គ្រងស្តុក</option>
                         </select>
                     </div>
                     @if ($user)
                         <div class="form-group">
-                            <label>Status</label>
+                            <label>ស្ថានភាព</label>
                             <label class="checkbox-label">
                                 <input type="checkbox" name="is_active" value="1" {{ ($user->is_active ?? true) ? 'checked' : '' }}>
-                                Active (អាច login)
+                                សកម្ម (អាចចូលប្រព័ន្ធ)
                             </label>
                         </div>
                     @endif
@@ -96,7 +96,7 @@
                 </div>
 
                 <div class="form-actions">
-                    <a href="{{ route('users.index') }}" class="btn-cancel">Cancel</a>
+                    <a href="{{ route('users.index') }}" class="btn-cancel">បោះបង់</a>
                     <button type="submit" class="btn-save">{{ $user ? 'Update' : 'Create' }} User</button>
                 </div>
             </form>

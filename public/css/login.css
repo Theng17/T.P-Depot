@@ -59,7 +59,7 @@ body::before {
     height: 44px;
     border-radius: 50%;
     object-fit: cover;
-    box-shadow: 0 4px 20px rgba(249, 115, 22, 0.4);
+    box-shadow: 0 4px 20px rgba(var(--orange-rgb), 0.4);
 }
 
 
@@ -96,7 +96,7 @@ label {
 }
 .lbl-row .forgot {
     font-size: 13px;
-    color: #f97316;
+    color: var(--orange);
     text-decoration: none;
     font-weight: 600;
     text-transform: none;
@@ -127,8 +127,8 @@ label {
     color: #9ca3af;
 }
 .field input:focus {
-    border-color: #f97316;
-    box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.2);
+    border-color: var(--orange);
+    box-shadow: 0 0 0 3px rgba(var(--orange-rgb), 0.2);
 }
 .field .ic {
     position: absolute;
@@ -166,13 +166,13 @@ label {
 .remember input {
     width: 18px;
     height: 18px;
-    accent-color: #f97316;
+    accent-color: var(--orange);
     cursor: pointer;
 }
 .btn {
     width: 100%;
     padding: 16px;
-    background: #f97316;
+    background: var(--orange);
     color: #fff;
     border: none;
     border-radius: 10px;
@@ -183,10 +183,10 @@ label {
     letter-spacing: 1px;
     text-transform: uppercase;
     transition: background 0.2s;
-    box-shadow: 0 6px 24px rgba(249, 115, 22, 0.4);
+    box-shadow: 0 6px 24px rgba(var(--orange-rgb), 0.4);
 }
 .btn:hover {
-    background: #ea580c;
+    background: var(--orange-dark);
 }
 .btn:disabled {
     opacity: 0.6;
@@ -219,7 +219,7 @@ label {
     text-decoration: none;
 }
 .back-to-login:hover {
-    color: #f97316;
+    color: var(--orange);
 }
 @media (max-width: 480px) {
     .login-card {

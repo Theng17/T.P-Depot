@@ -19,7 +19,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 labels: data.trend.labels,
                 datasets: [
                     {
-                        label: "Sales",
+                        label: "ការលក់",
                         data: data.trend.revenue,
                         borderColor: "#6366f1",
                         backgroundColor: salesGradient,
@@ -33,7 +33,7 @@ document.addEventListener("DOMContentLoaded", function () {
                         tension: 0.35,
                     },
                     {
-                        label: "Profit",
+                        label: "ប្រាក់ចំណេញ",
                         data: data.trend.profit,
                         borderColor: "#10b981",
                         backgroundColor: profitGradient,
@@ -97,7 +97,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 ctx.textBaseline = "middle";
                 ctx.fillStyle = "#64748b";
                 ctx.font = "11px 'Kantumruy Pro', sans-serif";
-                ctx.fillText("Total revenue", x, y - 10);
+                ctx.fillText("ចំណូលសរុប", x, y - 10);
                 ctx.fillStyle = "#e2e8f0";
                 ctx.font = "bold 16px 'Kantumruy Pro', sans-serif";
                 ctx.fillText(money(total), x, y + 10);

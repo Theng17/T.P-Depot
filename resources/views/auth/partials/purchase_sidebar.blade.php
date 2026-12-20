@@ -1,7 +1,7 @@
 <aside class="sidebar">
     <div class="logo"><div class="logo-mark">D</div><span class="logo-text">DEPOT</span></div>
     <nav class="nav">
-        <a href="{{ route('dashboard') }}" class="nav-item"><span class="nav-ic">▦</span> Dashboard</a>
+        <a href="{{ route('dashboard') }}" class="nav-item"><span class="nav-ic">▦</span> ផ្ទាំងគ្រប់គ្រង</a>
         <a href="{{ route('inventory.index') }}" class="nav-item"><span class="nav-ic">▤</span> Inventory</a>
         <a href="{{ route('suppliers.index') }}" class="nav-item"><span class="nav-ic">🚚</span> Suppliers</a>
         <a href="{{ route('purchases.index') }}" class="nav-item active"><span class="nav-ic">📥</span> Purchases</a>

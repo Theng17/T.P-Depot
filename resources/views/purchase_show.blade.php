@@ -32,20 +32,20 @@
                 <p class="page-sub">លម្អិតការទិញចូល</p>
             </div>
             <div style="display:flex; gap:12px; align-items:center;">
-                <button type="button" class="btn-print" onclick="window.print()">🖨 Print (A4)</button>
-                <a href="{{ route('purchases.index') }}" class="back-link">← Back</a>
+                <button type="button" class="btn-print" onclick="window.print()">🖨 បោះពុម្ព (A4)</button>
+                <a href="{{ route('purchases.index') }}" class="back-link">← ត្រឡប់ក្រោយ</a>
             </div>
         </header>
 
         {{-- ព័ត៌មានទូទៅ --}}
         <section class="info-grid">
             <div class="stat-card">
-                <div class="stat-label">SUPPLIER</div>
+                <div class="stat-label">អ្នកផ្គត់ផ្គង់</div>
                 <div class="info-value">{{ $purchase->supplier->name ?? '-' }}</div>
                 <div class="sub">{{ $purchase->supplier->phone ?? '' }}</div>
             </div>
             <div class="stat-card">
-                <div class="stat-label">PURCHASE DATE</div>
+                <div class="stat-label">ថ្ងៃទិញ</div>
                 <div class="info-value">{{ $purchase->purchase_date->format('d/m/Y H:i') }}</div>
             </div>
             <div class="stat-card">
@@ -56,7 +56,7 @@
                 @endif
             </div>
             <div class="stat-card">
-                <div class="stat-label">DUE DATE</div>
+                <div class="stat-label">ថ្ងៃកំណត់សង</div>
                 <div class="info-value {{ $purchase->debt > 0 ? 'orange' : '' }}">
                     {{ $purchase->due_date ? $purchase->due_date->format('d/m/Y') : '—' }}
                 </div>
@@ -69,11 +69,11 @@
                 <thead>
                     <tr>
                         <th>#</th>
-                        <th>PRODUCT</th>
-                        <th>QTY</th>
+                        <th>ផលិតផល</th>
+                        <th>ចំនួន</th>
                         @unless ($isStockKeeper)
-                        <th>COST PRICE</th>
-                        <th>SUBTOTAL</th>
+                        <th>តម្លៃដើម</th>
+                        <th>សរុបរង</th>
                         @endunless
                     </tr>
                 </thead>
@@ -96,9 +96,9 @@
             </table>
             @unless ($isStockKeeper)
             <div class="summary-box">
-                <div class="total-row"><span>Total</span><span>${{ number_format($purchase->total, 2) }}</span></div>
-                <div class="total-row"><span>Paid</span><span class="green">${{ number_format($purchase->paid, 2) }}</span></div>
-                <div class="total-row grand"><span>Debt</span><span class="orange">${{ number_format($purchase->debt, 2) }}</span></div>
+                <div class="total-row"><span>សរុប</span><span>${{ number_format($purchase->total, 2) }}</span></div>
+                <div class="total-row"><span>បានបង់</span><span class="green">${{ number_format($purchase->paid, 2) }}</span></div>
+                <div class="total-row grand"><span>បំណុល</span><span class="orange">${{ number_format($purchase->debt, 2) }}</span></div>
             </div>
             @endunless
         </div>
@@ -111,7 +111,7 @@
                 @if ($payments->count())
                     <table class="data-table small">
                         <thead>
-                            <tr><th>DATE</th><th>REFERENCE</th><th>METHOD</th><th>AMOUNT</th></tr>
+                            <tr><th>កាលបរិច្ឆេទ</th><th>លេខយោង</th><th>វិធីសាស្ត្រ</th><th>ទឹកប្រាក់</th></tr>
                         </thead>
                         <tbody>
                             @foreach ($payments as $pay)
@@ -125,7 +125,7 @@
                         </tbody>
                     </table>
                 @else
-                    <div class="empty-row">មិនទាន់មានប្រវត្តិទូទាត់ក្នុង debts</div>
+                    <div class="empty-row">មិនទាន់មានប្រវត្តិទូទាត់បំណុល</div>
                 @endif
             </div>
 
@@ -144,8 +144,8 @@
                         <div class="form-group">
                             <label>វិធីបង់ប្រាក់</label>
                             <select name="payment_method">
-                                <option value="cash">Cash</option>
-                                <option value="bank">Bank (ABA / ACLEDA / Wing)</option>
+                                <option value="cash">សាច់ប្រាក់</option>
+                                <option value="bank">ធនាគារ (ABA / ACLEDA / Wing)</option>
                             </select>
                         </div>
                         <button type="submit" class="btn-save">បញ្ជាក់ការសង</button>
@@ -157,7 +157,7 @@
 
         @if ($purchase->note)
             <div class="panel pad note-box">
-                <div class="stat-label">NOTE</div>
+                <div class="stat-label">កំណត់ចំណាំ</div>
                 <p>{{ $purchase->note }}</p>
             </div>
         @endif

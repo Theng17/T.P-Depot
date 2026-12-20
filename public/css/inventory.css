@@ -11,7 +11,7 @@
     --border: #2a3647;
     --text: #e2e8f0;
     --muted: #64748b;
-    --orange: #f97316;
+    --orange: var(--orange);
     --green: #10b981;
 }
 
@@ -76,7 +76,7 @@ body {
     color: var(--text);
 }
 .nav-item.active {
-    background: rgba(249, 115, 22, 0.12);
+    background: rgba(var(--orange-rgb), 0.12);
     color: var(--orange);
     font-weight: 600;
 }
@@ -171,7 +171,7 @@ body {
     white-space: nowrap;
 }
 .add-btn:hover {
-    background: #ea580c;
+    background: var(--orange-dark);
 }
 .add-btn.secondary {
     background: var(--panel-2);
@@ -302,7 +302,7 @@ body {
 .product-ic {
     width: 38px;
     height: 38px;
-    background: rgba(249, 115, 22, 0.12);
+    background: rgba(var(--orange-rgb), 0.12);
     border-radius: 8px;
     display: flex;
     align-items: center;
@@ -479,7 +479,7 @@ body {
     color: var(--green);
 }
 .tag-warning {
-    background: rgba(249, 115, 22, 0.15);
+    background: rgba(var(--orange-rgb), 0.15);
     color: var(--orange);
 }
 
@@ -556,7 +556,7 @@ body {
     font-family: inherit;
 }
 .btn-save:hover {
-    background: #ea580c;
+    background: var(--orange-dark);
 }
 .alert-error {
     background: rgba(220, 38, 38, 0.15);
