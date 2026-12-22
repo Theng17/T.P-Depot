@@ -30,15 +30,31 @@ html[data-theme="dark"] {
 }
 html[data-theme="light"] {
     color-scheme: light;
-    --bg: #eaf2f5;
-    --panel: #f9fcfd;
-    --panel-2: #f1f7f9;
-    --border: #cfdde4;
-    --text: #25384a;
-    --muted: #61788a;
-    --orange: #2f93a0;
-    --orange-dark: #257884;
-    --orange-rgb: 47, 147, 160;
-    --green: #2e9e7e;
-    --blue: #3f82c4;
+    --bg: #d5e0e6;
+    --panel: #e4edf1;
+    --panel-2: #dae6eb;
+    --border: #b3c5ce;
+    --text: #1f3140;
+    --muted: #55697a;
+    --orange: #2a8794;
+    --orange-dark: #206b76;
+    --orange-rgb: 42, 135, 148;
+    --green: #2a8f72;
+    --blue: #3a76b0;
+}
+
+/* Fixed sidebar: always full viewport height, logout stays visible and never scrolls away.
+   (position:fixed is immune to the html zoom making 100vh taller than the screen.) */
+html, body { min-height: 100%; }
+.layout > .sidebar {
+    position: fixed;
+    top: 0; bottom: 0; left: 0;
+    height: auto;
+    width: 220px;
+    overflow-y: auto;
+    z-index: 50;
+}
+.layout > .main { margin-left: 220px; min-width: 0; }
+@media (max-width: 700px) {
+    .layout > .main { margin-left: 0; }
 }
