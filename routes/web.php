@@ -196,3 +196,19 @@ Route::middleware(['auth', 'role:admin,stock_keeper'])->group(function () {
     Route::get('/purchases/{purchase}', [\App\Http\Controllers\PurchaseController::class, 'show'])->name('purchases.show');
     Route::post('/purchases/{purchase}/repay', [\App\Http\Controllers\PurchaseController::class, 'repay'])->name('purchases.repay');
 });
+
+
+// Live refresh: a small fingerprint of the data. Pages reload only when it changes
+// (new sale, restock, purchase, repayment, edit or delete).
+Route::middleware('auth')->get('/live/version', function () {
+    $tables = ['products', 'categories', 'sales', 'purchases', 'customers', 'suppliers', 'debts', 'payments', 'stock_movements'];
+
+    $state = collect($tables)->map(function ($table) {
+        $row = \Illuminate\Support\Facades\DB::table($table)
+            ->selectRaw('count(*) as c, max(id) as i, max(updated_at) as u')->first();
+
+        return "{$table}:{$row->c}:{$row->i}:{$row->u}";
+    })->implode('|');
+
+    return response()->json(['version' => md5($state)]);
+})->name('live.version');
