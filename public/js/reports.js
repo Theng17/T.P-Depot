@@ -1,3 +1,4 @@
+if (window.Chart) { Chart.defaults.font.size = 14; Chart.defaults.font.family = "'Kantumruy Pro', sans-serif"; }
 document.addEventListener("DOMContentLoaded", function () {
     const data = window.REPORT_DATA;
     const money = (n) => "$" + Number(n || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });

@@ -1,3 +1,4 @@
+if (window.Chart) { Chart.defaults.font.size = 14; Chart.defaults.font.family = "'Kantumruy Pro', sans-serif"; }
 document.addEventListener("DOMContentLoaded", function () {
     const chartData = window.dashboardChartData || { outflow: {}, stockAllocation: {} };
     const weekly = chartData.outflow?.weekly || { labels: [], data: [] };

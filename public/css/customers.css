@@ -19,7 +19,7 @@ body {
     font-family: "Kantumruy Pro", "Noto Sans Khmer", system-ui, "Segoe UI", sans-serif;
     background: var(--bg);
     color: var(--text);
-    font-size: 14px;
+    font-size: 16px;
 }
 .layout {
     display: flex;
@@ -51,7 +51,7 @@ body {
     border-radius: 8px;
 }
 .logo-text {
-    font-size: 18px;
+    font-size: 20.5px;
     font-weight: 700;
     letter-spacing: 1px;
 }
@@ -67,7 +67,7 @@ body {
     border-radius: 8px;
     color: var(--muted);
     text-decoration: none;
-    font-size: 14px;
+    font-size: 16px;
     margin-bottom: 4px;
 }
 .nav-item:hover {
@@ -84,7 +84,7 @@ body {
     text-align: center;
 }
 .nav-section {
-    font-size: 10px;
+    font-size: 11.5px;
     color: var(--muted);
     letter-spacing: 1.5px;
     padding: 18px 14px 8px;
@@ -101,7 +101,7 @@ body {
     text-align: left;
     padding: 11px 14px;
     cursor: pointer;
-    font-size: 14px;
+    font-size: 16px;
     font-family: inherit;
     display: flex;
     gap: 10px;
@@ -135,7 +135,7 @@ body {
     border-radius: 8px;
     padding: 10px 12px 10px 36px;
     color: var(--text);
-    font-size: 13px;
+    font-size: 15px;
     outline: none;
 }
 .search input:focus {
@@ -146,7 +146,7 @@ body {
     left: 12px;
     top: 50%;
     transform: translateY(-50%);
-    font-size: 13px;
+    font-size: 15px;
 }
 .user-box {
     display: flex;
@@ -160,11 +160,11 @@ body {
     text-align: right;
 }
 .user-name {
-    font-size: 13px;
+    font-size: 15px;
     font-weight: 600;
 }
 .user-role {
-    font-size: 10px;
+    font-size: 11.5px;
     color: var(--muted);
     letter-spacing: 1px;
 }
@@ -202,11 +202,11 @@ body {
     margin-bottom: 20px;
 }
 .page-title {
-    font-size: 24px;
+    font-size: 27.5px;
     font-weight: 700;
 }
 .page-sub {
-    font-size: 13px;
+    font-size: 15px;
     color: var(--muted);
     margin-top: 4px;
 }
@@ -216,7 +216,7 @@ body {
     border: none;
     padding: 11px 18px;
     border-radius: 8px;
-    font-size: 13px;
+    font-size: 15px;
     font-weight: 700;
     cursor: pointer;
     text-decoration: none;
@@ -240,13 +240,13 @@ body {
     padding: 16px;
 }
 .stat-label {
-    font-size: 10px;
+    font-size: 11.5px;
     color: var(--muted);
     letter-spacing: 1px;
     margin-bottom: 8px;
 }
 .stat-value {
-    font-size: 24px;
+    font-size: 27.5px;
     font-weight: 700;
 }
 .stat-value.orange {
@@ -262,7 +262,7 @@ body {
     padding: 8px 16px;
     border-radius: 8px;
     cursor: pointer;
-    font-size: 13px;
+    font-size: 15px;
     font-family: inherit;
     font-weight: 600;
 }
@@ -286,7 +286,7 @@ body {
 }
 .data-table th {
     text-align: left;
-    font-size: 10px;
+    font-size: 11.5px;
     color: var(--muted);
     letter-spacing: 1px;
     padding: 14px 16px;
@@ -313,37 +313,37 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 700;
 }
 .cust-name {
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 600;
 }
 .cust-type {
-    font-size: 11px;
+    font-size: 12.5px;
     color: var(--muted);
     margin-top: 2px;
 }
 .contact-email {
-    font-size: 13px;
+    font-size: 15px;
 }
 .contact-phone {
-    font-size: 11px;
+    font-size: 12.5px;
     color: var(--muted);
     margin-top: 2px;
 }
 .purchases {
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 600;
 }
 .last-active {
-    font-size: 13px;
+    font-size: 15px;
     color: var(--muted);
 }
 .view-history {
     color: var(--orange);
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 600;
     text-decoration: none;
     cursor: pointer;
@@ -368,7 +368,7 @@ body {
     gap: 12px;
 }
 .showing {
-    font-size: 12px;
+    font-size: 14px;
     color: var(--muted);
 }
 .pagination nav {
@@ -383,7 +383,7 @@ body {
     border: 1px solid var(--border);
     color: var(--muted);
     text-decoration: none;
-    font-size: 13px;
+    font-size: 15px;
 }
 .pagination a:hover {
     color: var(--text);
@@ -416,7 +416,7 @@ body {
     margin-bottom: 16px;
 }
 .history-head h2 {
-    font-size: 13px;
+    font-size: 15px;
     letter-spacing: 1px;
     color: var(--muted);
 }
@@ -425,7 +425,7 @@ body {
     border: none;
     color: var(--muted);
     cursor: pointer;
-    font-size: 16px;
+    font-size: 18.5px;
 }
 .history-customer {
     display: flex;
@@ -439,7 +439,7 @@ body {
     text-align: center;
     color: var(--muted);
     padding: 40px 0;
-    font-size: 13px;
+    font-size: 15px;
 }
 .invoice-card {
     background: var(--panel-2);
@@ -455,15 +455,15 @@ body {
     margin-bottom: 8px;
 }
 .invoice-no {
-    font-size: 13px;
+    font-size: 15px;
     font-weight: 600;
 }
 .invoice-date {
-    font-size: 11px;
+    font-size: 12.5px;
     color: var(--muted);
 }
 .invoice-status {
-    font-size: 10px;
+    font-size: 11.5px;
     font-weight: 700;
     padding: 3px 10px;
     border-radius: 5px;
@@ -477,12 +477,12 @@ body {
     color: #f59e0b;
 }
 .invoice-item {
-    font-size: 12px;
+    font-size: 14px;
     color: var(--muted);
     margin-top: 8px;
 }
 .invoice-amount {
-    font-size: 16px;
+    font-size: 18.5px;
     font-weight: 700;
     margin-top: 4px;
 }
@@ -493,7 +493,7 @@ body {
     color: var(--text);
     padding: 12px;
     border-radius: 8px;
-    font-size: 13px;
+    font-size: 15px;
     font-weight: 600;
     cursor: pointer;
     margin-top: 8px;
@@ -507,7 +507,7 @@ body {
     padding: 12px 16px;
     border-radius: 8px;
     margin-bottom: 16px;
-    font-size: 13px;
+    font-size: 15px;
 }
 
 /* ===== Form page ===== */
@@ -521,7 +521,7 @@ body {
 .back-link {
     color: var(--orange);
     text-decoration: none;
-    font-size: 13px;
+    font-size: 15px;
 }
 .form-grid {
     display: grid;
@@ -536,7 +536,7 @@ body {
     grid-column: 1 / -1;
 }
 .form-group label {
-    font-size: 12px;
+    font-size: 14px;
     color: var(--muted);
     margin-bottom: 6px;
     font-weight: 600;
@@ -549,7 +549,7 @@ body {
     border-radius: 8px;
     padding: 11px 12px;
     color: var(--text);
-    font-size: 14px;
+    font-size: 16px;
     font-family: inherit;
     outline: none;
 }
@@ -571,7 +571,7 @@ body {
     background: var(--panel-2);
     color: var(--text);
     text-decoration: none;
-    font-size: 14px;
+    font-size: 16px;
 }
 .btn-save {
     padding: 11px 24px;
@@ -581,7 +581,7 @@ body {
     color: #fff;
     font-weight: 700;
     cursor: pointer;
-    font-size: 14px;
+    font-size: 16px;
     font-family: inherit;
 }
 .btn-save:hover {
@@ -594,7 +594,7 @@ body {
     padding: 12px 16px;
     border-radius: 8px;
     margin-bottom: 20px;
-    font-size: 13px;
+    font-size: 15px;
 }
 .alert-error ul {
     margin-left: 18px;
@@ -606,12 +606,12 @@ body {
     color: var(--orange);
     padding: 5px 12px;
     border-radius: 6px;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 600;
 }
 .no-debt {
     color: var(--green);
-    font-size: 12px;
+    font-size: 14px;
 }
 
 /* ===== History debt summary ===== */
@@ -624,10 +624,10 @@ body {
     border-radius: 8px;
     padding: 12px 14px;
     margin-bottom: 16px;
-    font-size: 13px;
+    font-size: 15px;
 }
 .debt-amount {
-    font-size: 18px;
+    font-size: 20.5px;
     font-weight: 700;
     color: var(--orange);
 }
@@ -636,7 +636,7 @@ body {
 .invoice-amounts {
     display: flex;
     justify-content: space-between;
-    font-size: 11px;
+    font-size: 12.5px;
     color: var(--muted);
     margin-top: 6px;
 }
@@ -650,7 +650,7 @@ body {
     margin-top: 8px;
     padding-top: 8px;
     border-top: 1px solid var(--border);
-    font-size: 12px;
+    font-size: 14px;
 }
 .invoice-debt b {
     color: var(--orange);
@@ -661,7 +661,7 @@ body {
     border: none;
     padding: 6px 16px;
     border-radius: 6px;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 700;
     cursor: pointer;
 }
@@ -694,13 +694,13 @@ body {
     border-bottom: 1px solid var(--border);
 }
 .modal-head h3 {
-    font-size: 18px;
+    font-size: 20.5px;
 }
 .modal-close {
     background: none;
     border: none;
     color: var(--muted);
-    font-size: 18px;
+    font-size: 20.5px;
     cursor: pointer;
 }
 .modal-body {
@@ -716,11 +716,11 @@ body {
     display: flex;
     justify-content: space-between;
     padding: 4px 0;
-    font-size: 14px;
+    font-size: 16px;
 }
 .credit-amt {
     color: var(--orange);
-    font-size: 16px;
+    font-size: 18.5px;
 }
 .btn-full {
     width: 100%;
@@ -731,7 +731,7 @@ body {
     color: var(--text);
     border-radius: 8px;
     cursor: pointer;
-    font-size: 13px;
+    font-size: 15px;
 }
 .btn-full:hover {
     border-color: var(--orange);
@@ -789,7 +789,7 @@ body {
 }
 .urgent-badge {
     display: inline-block;
-    font-size: 10px;
+    font-size: 11.5px;
     background: rgba(var(--orange-rgb), 0.2);
     color: var(--orange);
     padding: 2px 8px;
@@ -798,7 +798,7 @@ body {
     font-weight: 600;
 }
 .due-hint {
-    font-size: 11px;
+    font-size: 12.5px;
     color: var(--muted);
     margin-top: 4px;
 }
@@ -816,7 +816,7 @@ body {
 }
 .frozen-badge {
     display: inline-block;
-    font-size: 10px;
+    font-size: 11.5px;
     background: rgba(239, 68, 68, 0.2);
     color: #ef4444;
     padding: 2px 8px;
@@ -865,7 +865,7 @@ body {
 
 /* ===== Due date in invoice ===== */
 .due-date {
-    font-size: 11px;
+    font-size: 12.5px;
     color: var(--muted);
     margin-top: 8px;
     padding: 6px 8px;
@@ -889,12 +889,12 @@ body {
     color: var(--orange);
     padding: 5px 12px;
     border-radius: 6px;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 600;
 }
 .no-debt {
     color: var(--green);
-    font-size: 12px;
+    font-size: 14px;
 }
 .debt-summary {
     display: flex;
@@ -905,17 +905,17 @@ body {
     border-radius: 8px;
     padding: 12px 14px;
     margin-bottom: 16px;
-    font-size: 13px;
+    font-size: 15px;
 }
 .debt-amount {
-    font-size: 18px;
+    font-size: 20.5px;
     font-weight: 700;
     color: var(--orange);
 }
 .invoice-amounts {
     display: flex;
     justify-content: space-between;
-    font-size: 11px;
+    font-size: 12.5px;
     color: var(--muted);
     margin-top: 6px;
 }
@@ -929,7 +929,7 @@ body {
     margin-top: 8px;
     padding-top: 8px;
     border-top: 1px solid var(--border);
-    font-size: 12px;
+    font-size: 14px;
 }
 .invoice-debt b {
     color: var(--orange);
@@ -940,7 +940,7 @@ body {
     border: none;
     padding: 6px 16px;
     border-radius: 6px;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 700;
     cursor: pointer;
 }
@@ -973,13 +973,13 @@ body {
     border-bottom: 1px solid var(--border);
 }
 .modal-head h3 {
-    font-size: 18px;
+    font-size: 20.5px;
 }
 .modal-close {
     background: none;
     border: none;
     color: var(--muted);
-    font-size: 18px;
+    font-size: 20.5px;
     cursor: pointer;
 }
 .modal-body {
@@ -995,11 +995,11 @@ body {
     display: flex;
     justify-content: space-between;
     padding: 4px 0;
-    font-size: 14px;
+    font-size: 16px;
 }
 .credit-amt {
     color: var(--orange);
-    font-size: 16px;
+    font-size: 18.5px;
 }
 .btn-full {
     width: 100%;
@@ -1010,7 +1010,7 @@ body {
     color: var(--text);
     border-radius: 8px;
     cursor: pointer;
-    font-size: 13px;
+    font-size: 15px;
 }
 .btn-full:hover {
     border-color: var(--orange);
@@ -1077,7 +1077,7 @@ body {
 .btn-reprint {
     display: inline-block;
     padding: 5px 10px;
-    font-size: 12px;
+    font-size: 14px;
     border-radius: 6px;
     background: #eef2ff;
     color: #4338ca;
