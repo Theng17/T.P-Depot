@@ -1,9 +1,8 @@
-/* Larger UI + Khmer font */
-html { zoom: 1.18; }
+/* Larger text + Khmer font (no page zoom: only fonts are enlarged) */
 body, button, input, select, textarea {
     font-family: "Kantumruy Pro", "Noto Sans Khmer", system-ui, "Segoe UI", sans-serif;
 }
-body { font-size: 15px; line-height: 1.65; }
+body { font-size: 17px; line-height: 1.65; }
 
 .theme-toggle {
     position: fixed; right: 16px; bottom: 16px; z-index: 9999;
@@ -44,7 +43,7 @@ html[data-theme="light"] {
 }
 
 /* Fixed sidebar: always full viewport height, logout stays visible and never scrolls away.
-   (position:fixed is immune to the html zoom making 100vh taller than the screen.) */
+   */
 html, body { min-height: 100%; }
 .layout > .sidebar {
     position: fixed;
@@ -54,7 +53,10 @@ html, body { min-height: 100%; }
     overflow-y: auto;
     z-index: 50;
 }
-.layout > .main { margin-left: 220px; min-width: 0; }
+.layout > .main, .layout > .pos-main { margin-left: 220px; min-width: 0; }
 @media (max-width: 700px) {
-    .layout > .main { margin-left: 0; }
+    .layout > .main, .layout > .pos-main { margin-left: 0; }
 }
+
+/* Sales page: keep the theme button off the Pay button */
+body:has(.order-panel) .theme-toggle { right: 376px; }
