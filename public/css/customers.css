@@ -34,8 +34,8 @@ body {
     display: flex;
     flex-direction: column;
     padding: 20px 0;
-    height: 100vh;
-    position: sticky;
+    height: auto;
+    position: static;
     top: 0;
 }
 .logo {
