@@ -130,7 +130,7 @@ class PurchaseController extends Controller
                 $product = Product::lockForUpdate()->find($item['product_id']);
                 $before  = $product->stock_qty;
 
-                $product->stock_qty  = $before + $item['qty'];
+                $product->receiveNewStock((float) $item['qty']);
                 $product->cost_price = $item['cost_price'];   // តម្លៃដើមចុងក្រោយ
                 $product->save();
 

@@ -37,6 +37,8 @@ class InventoryController extends Controller
             'sku' => $p->code,
             'category' => $p->category->name ?? '-',
             'quantity' => rtrim(rtrim(number_format($p->stock_qty, 2), '0'), '.') . ' ' . $p->unit,
+            'old_quantity' => rtrim(rtrim(number_format($p->stock_old_qty, 2), '0'), '.') . ' ' . $p->unit,
+            'new_quantity' => rtrim(rtrim(number_format($p->stock_new_qty, 2), '0'), '.') . ' ' . $p->unit,
             'note' => $p->stock_qty <= $p->stock_alert ? 'Min Threshold: ' . $p->stock_alert : 'In Stock',
             'low' => $p->stock_qty <= $p->stock_alert,
             'price' => $p->sell_price,
@@ -101,6 +103,8 @@ class InventoryController extends Controller
     public function update(Request $request, Product $product)
     {
         $data = $this->validateProduct($request, $product->id);
+        $stockQty = $data['stock_qty'];
+        unset($data['stock_qty']);
 
         if (auth()->user()->isStockKeeper()) {
             // ស្តុកគ្រប់គ្រងមិនកែប្រែតម្លៃ — រក្សាតម្លៃដើមរបស់ផលិតផល
@@ -117,7 +121,12 @@ class InventoryController extends Controller
             unset($data['image']);
         }
 
-        $product->update($data);
+        $product->setStockTotal((float) $stockQty);
+        $product->update($data + [
+            'stock_qty' => $product->stock_qty,
+            'stock_old_qty' => $product->stock_old_qty,
+            'stock_new_qty' => $product->stock_new_qty,
+        ]);
 
         return redirect()->route('inventory.index')
             ->with('status', 'ផលិតផលត្រូវបានកែប្រែ។');
@@ -208,14 +217,14 @@ class InventoryController extends Controller
         ]);
 
         DB::transaction(function () use ($data, $product) {
+            $product = Product::lockForUpdate()->findOrFail($product->id);
             $before = $product->stock_qty;
-            $after = $before + $data['qty'];
 
             // 1. បន្ថែមស្តុក
-            $product->update([
-                'stock_qty' => $after,
-                'cost_price' => $data['cost_price'] ?? $product->cost_price,
-            ]);
+            $product->receiveNewStock((float) $data['qty']);
+            $product->cost_price = $data['cost_price'] ?? $product->cost_price;
+            $product->save();
+            $after = $product->stock_qty;
 
             // 2. កត់ត្រាប្រវត្តិ (history log)
             \App\Models\StockMovement::create([

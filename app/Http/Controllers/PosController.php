@@ -8,6 +8,7 @@ use App\Models\Customer;
 use App\Models\Sale;
 use App\Models\SaleItem;
 use App\Models\Tax;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -24,7 +25,8 @@ class PosController extends Controller
             'stock' => $p->stock_qty,
             'alert' => $p->stock_alert,
             'image' => $p->image,
-            'stock_label' => rtrim(rtrim(number_format($p->stock_qty, 2), '0'), '.') . ' IN STOCK',
+            'stock_label' => 'OLD ' . rtrim(rtrim(number_format($p->stock_old_qty, 2), '0'), '.')
+                . ' · NEW ' . rtrim(rtrim(number_format($p->stock_new_qty, 2), '0'), '.'),
         ]);
 
         $categories = Category::orderBy('name')->get(['id', 'name']);
@@ -97,23 +99,6 @@ class PosController extends Controller
         }
 
         // ========================================
-        // ⭐ ការត្រួតពិនិត្យ ១ — ស្តុក (Stock check)
-        // ========================================
-        foreach ($data['items'] as $item) {
-            $product = Product::find($item['product_id']);
-            if (!$product || $product->stock_qty <= 0) {
-                return response()->json([
-                    'message' => "ផលិតផល \"{$product->name}\" អស់ស្តុក (Out of stock) — មិនអាចលក់បាន!",
-                ], 422);
-            }
-            if ($product->stock_qty < $item['qty']) {
-                return response()->json([
-                    'message' => "ផលិតផល \"{$product->name}\" មានស្តុកត្រឹម {$product->stock_qty} {$product->unit} ប៉ុណ្ណោះ!",
-                ], 422);
-            }
-        }
-
-        // ========================================
         // ⭐ ការត្រួតពិនិត្យ ២ — Credit Limit
         // ========================================
         $tax = Tax::where('is_active', true)->first();
@@ -148,8 +133,31 @@ class PosController extends Controller
 
         // ===== Save sale (ដូចមុន) =====
         $paymentMethodChosen = $data['payment_method'] ?? 'cash';
+        $requestedByProduct = collect($data['items'])
+            ->groupBy('product_id')
+            ->map(fn($items) => $items->sum(fn($item) => (float) $item['qty']));
 
-        $sale = DB::transaction(function () use ($data, $tax, $taxRate, $subtotal, $discount, $total, $paid, $credit, $paymentMethodChosen) {
+        $sale = DB::transaction(function () use ($data, $requestedByProduct, $tax, $taxRate, $subtotal, $discount, $total, $paid, $credit, $paymentMethodChosen) {
+            $products = Product::whereIn('id', $requestedByProduct->keys())
+                ->orderBy('id')
+                ->lockForUpdate()
+                ->get()
+                ->keyBy('id');
+
+            foreach ($requestedByProduct as $productId => $requestedQty) {
+                $product = $products->get($productId);
+                if (!$product || $product->stock_qty <= 0) {
+                    return response()->json([
+                        'message' => 'ផលិតផលអស់ស្តុក ឬមិនមានទៀតហើយ — សូមផ្ទុកទំព័រឡើងវិញ។',
+                    ], 422);
+                }
+                if ($product->stock_qty < $requestedQty) {
+                    return response()->json([
+                        'message' => "ផលិតផល \"{$product->name}\" មានស្តុកត្រឹម {$product->stock_qty} {$product->unit} ប៉ុណ្ណោះ!",
+                    ], 422);
+                }
+            }
+
             $cashier = auth()->user()->cashier;
             if (!$cashier) {
                 $cashier = \App\Models\Cashier::create([
@@ -181,7 +189,7 @@ class PosController extends Controller
             ]);
 
             foreach ($data['items'] as $item) {
-                $product = Product::find($item['product_id']);
+                $product = $products->get($item['product_id']);
                 SaleItem::create([
                     'sale_id' => $sale->id,
                     'product_id' => $item['product_id'],
@@ -190,7 +198,8 @@ class PosController extends Controller
                     'cost_price' => $product->cost_price,
                     'subtotal' => $item['qty'] * $item['price'],
                 ]);
-                $product->decrement('stock_qty', $item['qty']);
+                $product->consumeStock((float) $item['qty']);
+                $product->save();
             }
 
             $debt = null;
@@ -230,6 +239,10 @@ class PosController extends Controller
 
             return $sale;
         });
+
+        if ($sale instanceof JsonResponse) {
+            return $sale;
+        }
 
         return response()->json([
             'invoice_no' => $sale->invoice_no,
