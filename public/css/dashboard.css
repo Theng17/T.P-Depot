@@ -25,11 +25,12 @@ body {
 }
 
 .sidebar {
-    width: 220px;
+    width: 250px;
     background: var(--panel-2);
     border-right: 1px solid var(--border);
     display: flex;
     flex-direction: column;
+    flex: 0 0 250px;
     padding: 20px 0;
     position: sticky;
     top: 0;
