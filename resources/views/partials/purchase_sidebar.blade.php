@@ -16,7 +16,7 @@
         @endif
         @if (auth()->user()->isAdmin())
         <a href="{{ route('reports.index') }}" class="nav-item"><span class="nav-ic">📄</span> របាយការណ៏</a>
-        <div class="nav-section">ADMIN CONTROL</div>
+        <div class="nav-section">ការគ្រប់គ្រងអ្នកគ្រប់គ្រង</div>
         <a href="{{ route('settings.index') }}" class="nav-item"><span class="nav-ic">⚙</span> ការកំណត់</a>
         @endif
     </nav>
