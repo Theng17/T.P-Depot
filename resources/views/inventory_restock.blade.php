@@ -64,6 +64,7 @@
                     <span class="stock-num {{ $product->stock_qty <= $product->stock_alert ? 'low' : '' }}">
                         {{ number_format($product->stock_qty) }} {{ $product->unit }}
                     </span>
+                    <span class="stock-label">Old: {{ number_format($product->stock_old_qty, 2) }} · New: {{ number_format($product->stock_new_qty, 2) }}</span>
                 </div>
             </div>
 
@@ -71,7 +72,7 @@
                 @csrf
                 <div class="form-grid">
                     <div class="form-group">
-                        <label>បរិមាណត្រូវបន្ថែម *</label>
+                        <label>បរិមាណស្តុកថ្មីត្រូវបន្ថែម *</label>
                         <input type="text" inputmode="decimal" data-numeric name="qty" value="{{ old('qty') }}"
                                placeholder="បញ្ចូលបរិមាណ" required autofocus>
                     </div>

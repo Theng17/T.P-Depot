@@ -19,7 +19,7 @@
         <header class="page-head">
             <div>
                 <h1 class="page-title">ការទិញចូលថ្មី</h1>
-                <p class="page-sub">ទិញទំនិញចូលពីអ្នកផ្គត់ផ្គង់ ស្តុកនឹងត្រូវបូកចូលស្វ័យប្រវត្តិ</p>
+                <p class="page-sub">ទិញទំនិញចូលពីអ្នកផ្គត់ផ្គង់ ស្តុកនឹងបញ្ចូលជា New ដោយស្វ័យប្រវត្តិ</p>
             </div>
             <a href="{{ route('purchases.index') }}" class="back-link">← ត្រឡប់ក្រោយ</a>
         </header>

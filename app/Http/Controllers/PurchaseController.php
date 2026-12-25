@@ -129,7 +129,7 @@ class PurchaseController extends Controller
             ]);
 
             foreach ($data['items'] as $item) {
-                $product = Product::find($item['product_id']);
+                $product = Product::lockForUpdate()->findOrFail($item['product_id']);
 
                 PurchaseItem::create([
                     'purchase_id' => $purchase->id,
@@ -140,8 +140,9 @@ class PurchaseController extends Controller
                 ]);
 
                 $before = $product->stock_qty;
-                $product->increment('stock_qty', $item['qty']);
-                $product->update(['cost_price' => $item['cost_price']]);
+                $product->receiveNewStock((float) $item['qty']);
+                $product->cost_price = $item['cost_price'];
+                $product->save();
 
                 StockMovement::create([
                     'product_id' => $product->id,
@@ -149,7 +150,7 @@ class PurchaseController extends Controller
                     'type' => 'restock',
                     'qty' => $item['qty'],
                     'stock_before' => $before,
-                    'stock_after' => $before + $item['qty'],
+                    'stock_after' => $product->stock_qty,
                     'cost_price' => $item['cost_price'],
                     'note' => 'Purchase ' . $purchase->reference_no,
                 ]);

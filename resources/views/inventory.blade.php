@@ -178,6 +178,7 @@
                                     <td><span class="cat-tag">{{ $product['category'] }}</span></td>
                                     <td>
                                         <div class="qty-value">{{ $product['quantity'] }}</div>
+                                        <div class="qty-note">Old: {{ $product['old_quantity'] }} · New: {{ $product['new_quantity'] }}</div>
                                         <div class="qty-note {{ $product['low'] ? 'qty-low' : 'qty-ok' }}">
                                             {{ $product['note'] }}</div>
                                     </td>
@@ -239,7 +240,9 @@
                                 <th>ឈ្មោះផលិតផល</th>
                                 <th>កូដ</th>
                                 <th>ឯកតា</th>
-                                <th>បរិមាណស្តុក</th>
+                                <th>Old stock</th>
+                                <th>New stock</th>
+                                <th>Total stock</th>
                                 @unless (auth()->user()->isStockKeeper())
                                 <th>តម្លៃដើម</th>
                                 <th>តម្លៃលក់</th>
@@ -254,6 +257,8 @@
                                     <td>{{ $p->name }}</td>
                                     <td>{{ $p->code }}</td>
                                     <td>{{ $p->unit }}</td>
+                                    <td>{{ $p->stock_old_qty }}</td>
+                                    <td>{{ $p->stock_new_qty }}</td>
                                     <td>{{ $p->stock_qty }}</td>
                                     @unless (auth()->user()->isStockKeeper())
                                     <td>${{ number_format($p->cost_price, 2) }}</td>
