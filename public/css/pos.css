@@ -194,8 +194,8 @@ body {
     display: flex;
     flex-direction: column;
     padding: 20px 0;
-    height: 100vh; /* ← បន្ថែម */
-    position: sticky; /* ← បន្ថែម */
+    height: auto; /* ← បន្ថែម */
+    position: static; /* ← បន្ថែម */
     top: 0;
 }
 .logo {
